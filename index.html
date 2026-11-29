@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>聯盟獸醫教育中心 課程</title>
+<meta name="description" content="聯盟獸醫教育中心歷次課程網站：議程、講師、分組與課程資料。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* 新增課程：在最下面 COURSES 加一行，資料夾命名 yyyy-mm-主題 */
+:root{--bg:#faf6f5;--surface:#fff;--ink:#2b1d20;--muted:#76646a;--line:#e7d9dc;--wine:#7a1d31;--wine-ink:#7a1d31;--band:#5a1424;--band-fg:#fbeff1;--band-muted:#e4bcc5;--live:#2f7a4f;--done:#8a7f82;
+  --display:"Noto Serif TC","Songti TC",serif;--body:"Noto Sans TC","PingFang TC",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#171012;--surface:#21171a;--ink:#f3e9eb;--muted:#b8a3a9;--line:#3a2a2f;--wine:#c9566d;--wine-ink:#eba3b1;--band:#3e0d18;--live:#6cc495;--done:#a39598;color-scheme:dark}}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--body)}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--band);color:var(--band-fg)}
+.hero .wrap{padding-block:40px 34px}
+.eyebrow{color:var(--band-muted);letter-spacing:3px;font-size:13px}
+h1{margin:6px 0 6px;font:900 clamp(30px,5.5vw,46px)/1.2 var(--display);letter-spacing:2px;text-wrap:balance}
+.hero p{margin:0;color:var(--band-muted)}
+main{padding-block:28px 0}
+.list{display:grid;gap:12px}
+a.c{display:grid;grid-template-columns:120px 1fr auto;gap:18px;align-items:center;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+a.c:hover{border-color:var(--wine)}
+a.c:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
+.date{font-weight:700;color:var(--wine-ink);font-variant-numeric:tabular-nums}
+.date small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.c h2{margin:0;font:900 20px/1.35 var(--display)}
+.c p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.chip{font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:999px;padding:1px 10px;white-space:nowrap}
+.live{color:var(--live)}.done{color:var(--done)}
+@media (max-width:560px){a.c{grid-template-columns:1fr;gap:4px}.chip{justify-self:start}}
+footer{margin-top:40px;padding-block:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer a{color:var(--wine-ink)}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">ALLIANCE EDUCATION CENTER</div>
+  <h1>聯盟獸醫教育中心 課程</h1>
+  <p>每一門課的議程、講師、分組與課後資料。</p>
+</div></header>
+<main class="wrap"><div class="list" id="list"></div></main>
+<footer><div class="wrap">← 回到 <a href="https://tzuchitai.github.io/">網站目錄</a></div></footer>
+<script>
+const COURSES = [
+  { path: "2026-12-ophtho/", date: "2026.12.09", place: "高雄・仁武", title: "聯盟動物醫院眼科實作課", desc: "眼科設備原理／病例分享／裂隙燈與眼底鏡分組實作", end: "2026-12-09" },
+];
+const today = new Date().toISOString().slice(0, 10);
+const list = document.getElementById("list");
+COURSES.slice().sort((a, b) => b.date.localeCompare(a.date)).forEach(c => {
+  const a = document.createElement("a"); a.className = "c"; a.href = c.path;
+  a.innerHTML = '<div class="date"><span></span><small></small></div><div><h2></h2><p></p></div><span class="chip"></span>';
+  a.querySelector(".date span").textContent = c.date; a.querySelector(".date small").textContent = c.place;
+  a.querySelector("h2").textContent = c.title; a.querySelector("p").textContent = c.desc;
+  const done = c.end < today, chip = a.querySelector(".chip");
+  chip.textContent = done ? "已結束" : "即將開課"; chip.classList.add(done ? "done" : "live");
+  list.append(a);
+});
+</script>
+</body>
+</html>
