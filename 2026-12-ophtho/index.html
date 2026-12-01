@@ -181,6 +181,10 @@ button:disabled{opacity:.55;cursor:default}
 .mat b{display:block}
 .mat span{color:var(--muted);font-size:14px}
 .soon{font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:3px 12px;white-space:nowrap}
+a.go{display:inline-block;font:700 14px/1.4 var(--body);color:#fff;background:var(--wine);border-radius:999px;padding:5px 14px;text-decoration:none;white-space:nowrap;vertical-align:middle}
+a.go:hover{filter:brightness(1.1)}
+.card h3 a.go{font-size:13px;padding:3px 12px;margin-left:6px}
+@media (max-width:560px){.mat{grid-template-columns:1fr}.mat a.go,.mat .soon{justify-self:start}}
 
 footer{margin-top:48px;padding-block:28px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 @media (prefers-reduced-motion:no-preference){.eye circle.spin{transform-origin:170px 170px;animation:spin 60s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
@@ -369,7 +373,7 @@ footer{margin-top:48px;padding-block:28px;border-top:1px solid var(--line);color
   <div class="sec-h"><span class="no">08</span><h2>課前準備</h2></div>
   <div class="plan">
     <div class="card"><h3>請帶</h3><ul class="check"><li>筆燈或手電筒</li><li>筆記用具（下午會發檢查表）</li><li>手機（拍裂隙燈與眼底影像練習用）</li><li>自己院內想討論的眼科病例照片 <small>（選帶）</small></li></ul></div>
-    <div class="card"><h3>實作會用到的檢查項目</h3><ul class="check"><li>後照明 Retroillumination</li><li>瞳孔光反射 PLR <small>直接／間接</small></li><li>威嚇反應 Menace</li><li>淚液試驗 STT <small>mm/60s</small></li><li>眼壓 Tonometry <small>mmHg</small></li><li>螢光染色 Fluorescein</li><li>前房混濁 Aqueous flare</li><li>角膜／晶體前後囊／眼底示意圖</li></ul></div>
+    <div class="card"><h3>實作會用到的檢查項目 <a class="go" href="https://tzuchitai.github.io/ultrasound-report/#eye" target="_blank" rel="noopener">線上檢查表</a></h3><ul class="check"><li>後照明 Retroillumination</li><li>瞳孔光反射 PLR <small>直接／間接</small></li><li>威嚇反應 Menace</li><li>淚液試驗 STT <small>mm/60s</small></li><li>眼壓 Tonometry <small>mmHg</small></li><li>螢光染色 Fluorescein</li><li>前房混濁 Aqueous flare</li><li>角膜／晶體前後囊／眼底示意圖</li></ul></div>
   </div>
 </section>
 
@@ -380,7 +384,7 @@ footer{margin-top:48px;padding-block:28px;border-top:1px solid var(--line);color
     <div class="mat"><div><b>從病例出發，透過完整眼科檢查釐清診斷</b><span>鄭涵潔醫師</span></div><span class="soon">講義整理中</span></div>
     <div class="mat"><div><b>家醫科看眼睛不心虛！犬貓紅眼的鑑別路徑與處方分歧</b><span>張祐維醫師</span></div><span class="soon">講義整理中</span></div>
     <div class="mat"><div><b>見微知著：角膜病灶背後的臨床思考</b><span>黃筠文醫師</span></div><span class="soon">講義整理中</span></div>
-    <div class="mat"><div><b>聯盟動物醫院 眼科檢查表</b><span>下午實作使用，現場發放紙本</span></div><span class="soon">現場發放</span></div>
+    <div class="mat"><div><b>聯盟動物醫院 眼科檢查表（線上版）</b><span>下午實作使用：邊檢查邊點選 OD／OS 結果，右邊即時排出院內格式報告，可下載 PDF。現場也會發紙本。</span></div><a class="go" href="https://tzuchitai.github.io/ultrasound-report/#eye" target="_blank" rel="noopener">開啟檢查表</a></div>
     <div class="mat"><div><b>上午直播錄影</b><span>課後提供回放</span></div><span class="soon">課後提供</span></div>
   </div>
 </section>
