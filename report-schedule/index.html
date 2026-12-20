@@ -84,7 +84,7 @@ footer a{color:var(--wine-ink)}
 <script>
 const TYPES = { G: "Guideline", M: "MM", C: "病例討論", E: "眼科討論會", L: "卓越講堂", H: "總部會議", S: "特別場", X: "暫停" };
 const NOTES = {
-  "2027": "2027 年 Guideline、MM、病例討論都在星期三 15:00–16:00。自 2027 年起，每場前 10–15 分鐘由總部、黃聰圍醫師與聯盟醫師開會討論，之後才是報告。眼科討論會、卓越講堂在晚上，總部會議另列。醫師報告順序列在最下方。",
+  "2027": "2027 年 Guideline、MM、病例討論都在星期三 15:00–16:00。自 2027 年起，每場 15:00–15:15 先由總部、黃聰圍醫師與聯盟醫師開會討論（約 10–15 分鐘），15:15 起報告。眼科討論會、卓越講堂在晚上，總部會議另列。醫師報告順序列在最下方。",
   "2026": "",
   "2025": "",
 };
@@ -313,7 +313,7 @@ function rowEl(r){
     else top.append(el("span","tbd", r.type==="C" ? "依醫師報告順序" : r.type==="L" ? "講者待定" : "報告醫師待定"));
   }
   info.append(top);
-  const sub = [r.date >= "2027" && !"XSEHL".includes(r.type) ? "前 10–15 分鐘：總部、黃聰圍醫師與聯盟醫師開會討論" : "", r.topic && !"XSH".includes(r.type) ? r.topic : "", r.lect ? `指導講師 ${r.lect}` : ""].filter(Boolean).join("｜");
+  const sub = [r.date >= "2027" && !"XSEHL".includes(r.type) ? "15:00–15:15 總部、黃聰圍醫師與聯盟醫師開會討論・15:15 起報告" : "", r.topic && !"XSH".includes(r.type) ? r.topic : "", r.lect ? `指導講師 ${r.lect}` : ""].filter(Boolean).join("｜");
   if (sub) info.append(el("div","sub",sub));
   row.append(info);
   return row;
