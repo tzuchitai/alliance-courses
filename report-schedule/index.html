@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
-/* 更新資料：改最下面 DATA，每列 [日期, 類型 G/M/C/E/S/X, 院所, 報告醫師, 主題, 指導講師] */
+/* 更新資料：改最下面 DATA，每列 [日期, 類型 G/M/C/E/L/H/S/X, 院所, 報告醫師, 主題, 指導講師] */
 :root{--bg:#faf6f5;--surface:#fff;--ink:#2b1d20;--muted:#76646a;--line:#e7d9dc;--wine:#7a1d31;--wine-ink:#7a1d31;--band:#5a1424;--band-fg:#fbeff1;--band-muted:#e4bcc5;
   --g-bg:#f6dfb3;--g-fg:#7a4a06;--m-bg:#f3dde2;--m-fg:#7a1d31;--c-bg:#fff59a;--c-fg:#5c5400;--x-fg:#8a7f82;--next:#2f7a4f;
   --display:"Noto Serif TC","Songti TC",serif;--body:"Noto Sans TC","PingFang TC",system-ui,sans-serif}
@@ -43,8 +43,8 @@ main{padding-block:18px 0}
 .d{font-weight:700;font-variant-numeric:tabular-nums;color:var(--wine-ink)}
 .d small{display:block;font-weight:400;color:var(--muted);font-size:13px}
 .t{justify-self:start;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
-.G{background:var(--g-bg);color:var(--g-fg)}.M{background:var(--m-bg);color:var(--m-fg)}.C{background:var(--c-bg);color:var(--c-fg)}.X{color:var(--x-fg);border:1px solid var(--line)}.S{color:var(--wine-ink);border:1px solid var(--wine)}.E{background:#dcebf5;color:#1d4f73}
-@media (prefers-color-scheme:dark){.E{background:#16334a;color:#a9d2ef}}
+.G{background:var(--g-bg);color:var(--g-fg)}.M{background:var(--m-bg);color:var(--m-fg)}.C{background:var(--c-bg);color:var(--c-fg)}.X{color:var(--x-fg);border:1px solid var(--line)}.S{color:var(--wine-ink);border:1px solid var(--wine)}.E{background:#dcebf5;color:#1d4f73}.H{background:#e6e1ef;color:#4a3a6b}.L{background:#e3efe0;color:#2f5a2a}
+@media (prefers-color-scheme:dark){.E{background:#16334a;color:#a9d2ef}.H{background:#2e2640;color:#cdbfe8}.L{background:#1f3a1c;color:#b5dcae}}
 .info .top{font-weight:700}
 .info .top .hosp{color:var(--wine-ink);margin-right:8px}
 .info .sub{color:var(--muted);font-size:14px}
@@ -82,7 +82,7 @@ footer a{color:var(--wine-ink)}
 </main>
 <footer><div class="wrap">資料來源：教育中心 Guideline 共筆表、全院死亡與合併症討論會紀錄表。日期如有異動以教育中心公告為準。<br>← 回到 <a href="../">課程列表</a>｜<a href="https://tzuchitai.github.io/">網站目錄</a></div></footer>
 <script>
-const TYPES = { G: "Guideline", M: "MM", C: "病例討論", E: "眼科討論會", S: "特別場", X: "暫停" };
+const TYPES = { G: "Guideline", M: "MM", C: "病例討論", E: "眼科討論會", L: "卓越講堂", H: "總部會議", S: "特別場", X: "暫停" };
 const NOTES = {
   "2027": "2027 全部場次為星期三 15:00–16:00。自 2027 年起，每場會由總部與黃聰圍醫師先跟大家快速說明事項。醫師報告順序列在最下方。",
   "2026": "",
@@ -205,6 +205,44 @@ const DATA = [
   ["2027-11-24","M","民生院","","",""],
   ["2027-12-08","G","鳳屏院","","",""],
   ["2027-12-22","S","","","2027 年終回顧",""],
+  ["2027-01-21","L","","Alex 謝淯紘醫師","晚上 22:00–23:00・犬貓肺部影像判讀",""],
+  ["2027-01-28","L","","林文琦醫師","晚上 22:00–23:00・這題沒有標準答案：糖尿病臨床決策工作坊",""],
+  ["2027-02-11","L","","","晚上 22:00–23:00",""],
+  ["2027-02-25","L","","","晚上 22:00–23:00",""],
+  ["2027-03-11","L","","","晚上 22:00–23:00",""],
+  ["2027-03-25","L","","","晚上 22:00–23:00",""],
+  ["2027-04-08","L","","","晚上 22:00–23:00",""],
+  ["2027-04-22","L","","","晚上 22:00–23:00",""],
+  ["2027-05-13","L","","","晚上 22:00–23:00",""],
+  ["2027-05-27","L","","","晚上 22:00–23:00",""],
+  ["2027-06-10","L","","","晚上 22:00–23:00",""],
+  ["2027-06-24","L","","","晚上 22:00–23:00",""],
+  ["2027-07-08","L","","","晚上 22:00–23:00",""],
+  ["2027-07-22","L","","","晚上 22:00–23:00",""],
+  ["2027-08-12","L","","","晚上 22:00–23:00",""],
+  ["2027-08-26","L","","","晚上 22:00–23:00",""],
+  ["2027-09-09","L","","","晚上 22:00–23:00",""],
+  ["2027-09-23","L","","","晚上 22:00–23:00",""],
+  ["2027-10-21","L","","","晚上 22:00–23:00",""],
+  ["2027-10-28","L","","","晚上 22:00–23:00",""],
+  ["2027-11-11","L","","","晚上 22:00–23:00",""],
+  ["2027-11-25","L","","","晚上 22:00–23:00",""],
+  ["2027-12-09","L","","","晚上 22:00–23:00",""],
+  ["2027-12-23","L","","","晚上 22:00–23:00",""],
+  ["2027-01-13","H","","","院長會（QBR・醫療）",""],
+  ["2027-02-17","H","","","院長月會 13:00–17:00",""],
+  ["2027-02-24","H","","","POA",""],
+  ["2027-03-03","H","","","POA（北部）",""],
+  ["2027-03-17","H","","","院長月會 13:00–17:00",""],
+  ["2027-04-14","H","","","院長會（QBR・醫療）",""],
+  ["2027-05-12","H","","","院長月會 13:00–17:00",""],
+  ["2027-06-16","H","","","院長月會 13:00–17:00",""],
+  ["2027-07-14","H","","","院長會（QBR・醫療）",""],
+  ["2027-08-11","H","","","院長月會 13:00–17:00",""],
+  ["2027-09-29","H","","","院長月會 13:00–17:00",""],
+  ["2027-10-13","H","","","院長會（QBR・醫療）",""],
+  ["2027-11-17","H","","","院長月會 13:00–17:00",""],
+  ["2027-12-15","H","","","院長月會 13:00–17:00",""],
   ["2027-01-13","E","","蔡文智醫師","晚上 22:00–23:00・線上",""],
   ["2027-01-27","E","","蔡文智醫師","晚上 22:00–23:00・線上",""],
   ["2027-02-10","E","","蔡文智醫師","晚上 22:00–23:00・線上",""],
@@ -244,7 +282,7 @@ const WD = "日一二三四五六";
 const pad = n => String(n).padStart(2,"0");
 const now = new Date();
 const today = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
-const nextItem = DATA.filter(r => r.date >= today && r.type !== "X").sort((a,b)=>a.date.localeCompare(b.date))[0];
+const nextItem = DATA.filter(r => r.date >= today && !"XH".includes(r.type)).sort((a,b)=>a.date.localeCompare(b.date))[0];
 const years = [...new Set(DATA.map(r => r.date.slice(0,4)))].sort();
 const params = new URLSearchParams(location.hash.slice(1));
 const state = {
@@ -260,7 +298,7 @@ function renderControls(){
   const tabs = document.getElementById("tabs"); tabs.replaceChildren();
   years.forEach(y => { const b = el("button", null, y); b.setAttribute("aria-pressed", y===state.year); b.onclick = () => { state.year = y; update(); }; tabs.append(b); });
   const f = document.getElementById("filters"); f.replaceChildren();
-  [["","全部"],["G","Guideline"],["M","MM"],["C","病例討論"],["E","眼科討論會"]].forEach(([k,label]) => {
+  [["","全部"],["G","Guideline"],["M","MM"],["C","病例討論"],["E","眼科討論會"],["L","卓越講堂"],["H","總部會議"]].forEach(([k,label]) => {
     const b = el("button", null, label); b.setAttribute("aria-pressed", k===state.type); b.onclick = () => { state.type = k; update(); }; f.append(b);
   });
   const s = document.getElementById("hosp");
@@ -274,14 +312,14 @@ function rowEl(r){
   row.append(el("span","t "+r.type,TYPES[r.type]));
   const info = el("div","info"), top = el("div","top");
   if (r.type === "X") top.append(el("span","tbd",r.topic));
-    else if (r.type === "S") top.append(document.createTextNode(r.topic));
+    else if (r.type === "S" || r.type === "H") top.append(document.createTextNode(r.topic));
   else {
     if (r.hosp) top.append(el("span","hosp",r.hosp));
     if (r.who) top.append(document.createTextNode(r.who));
-    else top.append(el("span","tbd", r.type==="C" ? "依醫師報告順序" : "報告醫師待定"));
+    else top.append(el("span","tbd", r.type==="C" ? "依醫師報告順序" : r.type==="L" ? "講者待定" : "報告醫師待定"));
   }
   info.append(top);
-  const sub = [r.date >= "2027" && !"XSE".includes(r.type) ? "總部與黃聰圍醫師快速說明" : "", r.topic && r.type!=="X" && r.type!=="S" ? r.topic : "", r.lect ? `指導講師 ${r.lect}` : ""].filter(Boolean).join("｜");
+  const sub = [r.date >= "2027" && !"XSEHL".includes(r.type) ? "總部與黃聰圍醫師快速說明" : "", r.topic && !"XSH".includes(r.type) ? r.topic : "", r.lect ? `指導講師 ${r.lect}` : ""].filter(Boolean).join("｜");
   if (sub) info.append(el("div","sub",sub));
   row.append(info);
   return row;
