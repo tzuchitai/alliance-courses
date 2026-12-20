@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>報告順序｜聯盟獸醫教育中心</title>
+<meta name="description" content="聯盟動物醫院 Guideline 讀書會、MM 死亡與合併症討論會、病例討論的歷年報告順序。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* 更新資料：改最下面 DATA，每列 [日期, 類型 G/M/C/X, 院所, 報告醫師, 主題, 指導講師] */
+:root{--bg:#faf6f5;--surface:#fff;--ink:#2b1d20;--muted:#76646a;--line:#e7d9dc;--wine:#7a1d31;--wine-ink:#7a1d31;--band:#5a1424;--band-fg:#fbeff1;--band-muted:#e4bcc5;
+  --g-bg:#f6dfb3;--g-fg:#7a4a06;--m-bg:#f3dde2;--m-fg:#7a1d31;--c-bg:#fff59a;--c-fg:#5c5400;--x-fg:#8a7f82;--next:#2f7a4f;
+  --display:"Noto Serif TC","Songti TC",serif;--body:"Noto Sans TC","PingFang TC",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#171012;--surface:#21171a;--ink:#f3e9eb;--muted:#b8a3a9;--line:#3a2a2f;--wine:#c9566d;--wine-ink:#eba3b1;--band:#3e0d18;
+  --g-bg:#4a3410;--g-fg:#f6d08a;--m-bg:#4a1d28;--m-fg:#f2b3c0;--c-bg:#4a4610;--c-fg:#f3ea7a;--x-fg:#a39598;--next:#6cc495;color-scheme:dark}}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body)}
+.wrap{max-width:920px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--band);color:var(--band-fg)}
+.hero .wrap{padding-block:36px 30px}
+.eyebrow{color:var(--band-muted);letter-spacing:3px;font-size:13px}
+h1{margin:6px 0 6px;font:900 clamp(28px,5vw,42px)/1.2 var(--display);letter-spacing:2px}
+.hero p{margin:0;color:var(--band-muted)}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:12px}
+.tabs,.filters{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 14px;font-size:14px}
+button[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#fff}
+.tabs button{font-weight:700;font-size:15px;padding:5px 18px}
+select{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:4px 8px}
+label.h{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center}
+main{padding-block:18px 0}
+.note{color:var(--muted);font-size:14px;margin:0 0 14px}
+.next{background:var(--surface);border:2px solid var(--next);border-radius:14px;padding:14px 18px;margin-bottom:18px}
+.next b{color:var(--next)}
+.month{margin:22px 0 8px;font:900 18px/1.3 var(--display);color:var(--wine-ink)}
+.row{display:grid;grid-template-columns:92px 96px 1fr;gap:14px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}
+.row.past{opacity:.62}
+.row.is-next{border:2px solid var(--next)}
+.row.off{background:transparent;border-style:dashed}
+.d{font-weight:700;font-variant-numeric:tabular-nums;color:var(--wine-ink)}
+.d small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.t{justify-self:start;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.G{background:var(--g-bg);color:var(--g-fg)}.M{background:var(--m-bg);color:var(--m-fg)}.C{background:var(--c-bg);color:var(--c-fg)}.X{color:var(--x-fg);border:1px solid var(--line)}
+.info .top{font-weight:700}
+.info .top .hosp{color:var(--wine-ink);margin-right:8px}
+.info .sub{color:var(--muted);font-size:14px}
+.tbd{color:var(--muted);font-weight:400}
+.empty{color:var(--muted);padding:30px 0;text-align:center}
+@media (max-width:600px){.row{grid-template-columns:78px 1fr;gap:4px 12px}.row .info{grid-column:1/-1}}
+footer{margin-top:36px;padding-block:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer a{color:var(--wine-ink)}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">ALLIANCE EDUCATION CENTER</div>
+  <h1>報告順序</h1>
+  <p>Guideline 讀書會・MM 死亡與合併症討論會・病例討論｜各分院輪流報告</p>
+</div></header>
+<div class="bar"><div class="wrap">
+  <div class="tabs" id="tabs" role="group" aria-label="年份"></div>
+  <div class="filters" id="filters" role="group" aria-label="類型"></div>
+  <label class="h">院所 <select id="hosp"><option value="">全部</option></select></label>
+</div></div>
+<main class="wrap">
+  <div id="next"></div>
+  <p class="note" id="note"></p>
+  <div id="list"></div>
+</main>
+<footer><div class="wrap">資料來源：教育中心 Guideline 共筆表、全院死亡與合併症討論會紀錄表。日期如有異動以教育中心公告為準。<br>← 回到 <a href="../">課程列表</a>｜<a href="https://tzuchitai.github.io/">網站目錄</a></div></footer>
+<script>
+const TYPES = { G: "Guideline", M: "MM", C: "病例討論", X: "暫停" };
+const NOTES = {
+  "2027": "2027 全部場次為星期三 15:00–16:00。報告醫師與題目確定後再補上。",
+  "2026": "",
+  "2025": "",
+};
+// [日期, 類型, 院所, 報告醫師, 主題, 指導講師]
+const DATA = [
+  // 2025
+  ["2025-01-12","G","龜山院","楊凱丰／黃筠文","CPCR 心肺復甦（2024 RECOVER）","高儀楓醫師／蔡文智醫師"],
+  ["2025-02-12","M","龜山院","戴子綺","",""],
+  ["2025-03-26","G","岡燕院","明菊馨","癲癇（ACVIM 2023）","吳芝菁醫師"],
+  ["2025-03-26","M","仁武院","張祐維／林芳如／葉姿伶","",""],
+  ["2025-04-23","M","鳳屏院","陳文婷","",""],
+  ["2025-04-30","G","旗楠院","林智湧／劉邦賢／黃珮晴／邱子恩","犬黏液性二尖瓣疾病（ACVIM 2019）","盧大立醫師"],
+  ["2025-05-21","M","建國院","呂浩","",""],
+  ["2025-05-28","G","林口院","鄧卓翎","貓長期使用 NSAID（ISFM/AAFP 2024）","何礎袁醫師"],
+  ["2025-06-11","M","旗楠院","林智湧","",""],
+  ["2025-07-02","G","志成院","江宛瑾","犬貓疫苗（WSAVA 2024）","林文琦醫師"],
+  ["2025-07-30","G","建國院","呂浩","牙科（WSAVA 2021）","孫全醫師"],
+  ["2025-07-30","M","岡燕院","翁興民","",""],
+  ["2025-08-20","M","林口院","蔡介文","",""],
+  ["2025-08-27","G","仁武院","吳蘇安","AKI（IRIS）","林懿雙醫師"],
+  ["2025-09-10","M","志成院","江宛瑾","",""],
+  ["2025-09-24","G","鳳屏院","陳文婷","貓下泌尿道疾病（iCatCare/ISFM 2025）","吳建逸醫師"],
+  ["2025-10-22","M","龜山院","黃筠文","",""],
+  ["2025-10-29","G","林口院","王柏翔","麻醉與監測（AAHA 2020）","高儀楓醫師"],
+  ["2025-11-26","G","旗楠院","林智湧／劉邦賢／明菊馨／邱子恩／吳泱醇","貓心肌病（ACVIM 2020）","黃柏惠醫師"],
+  ["2025-12-31","G","仁武院","張祐維","輸液治療（AAHA 2024）","林家妤醫師"],
+  // 2026
+  ["2026-01-21","M","龜山院","戴子綺","",""],
+  ["2026-01-28","G","龜山院","黃筠文／楊凱丰","內分泌疾病（AAHA 2023）","宋子揚醫師"],
+  ["2026-02-04","M","龜山院","教育中心","",""],
+  ["2026-02-25","G","仁武院","林芳如","尿失禁（ACVIM 2024）","蔡聲揚醫師"],
+  ["2026-03-18","M","仁武院","林芳如","",""],
+  ["2026-03-25","G","保華院","羅雅云","皮膚過敏（AAHA 2023）","吳建逸醫師"],
+  ["2026-04-22","M","旗楠院","林智湧","",""],
+  ["2026-04-29","G","林口院","蔡介文","高血壓（ACVIM）","Mei Lun Mui 醫師"],
+  ["2026-05-20","M","建國院","岳漢青","",""],
+  ["2026-06-03","G","旗楠院","林智湧","犬鉤端螺旋體（ACVIM）","林懿雙醫師"],
+  ["2026-06-17","M","岡燕院","翁興民","",""],
+  ["2026-06-24","G","建國院","羅雅云","貓傳染性腹膜炎 FIP 治療新知","林文琦醫師"],
+  ["2026-07-22","M","旗楠院","劉邦賢","",""],
+  ["2026-07-29","G","鳳屏院","林孟穎","CKD 貧血與鐵代謝","葉肇晟醫師"],
+  ["2026-08-19","M","龜山院","黃筠文","",""],
+  ["2026-09-16","M","林口院","王柏翔","",""],
+  ["2026-09-30","G","民生院","謝珮瑜","貓糖尿病（iCatCare 2025）","許綺芳醫師"],
+  ["2026-10-21","M","鳳屏院","林孟穎","",""],
+  ["2026-10-28","G","仁武院","吳蘇安","貓口腔照護（Feline VMA 2025）","孫全醫師"],
+  ["2026-11-18","M","民生院","謝珮瑜","",""],
+  ["2026-11-25","G","龜山院","黃筠文","營養與體重管理（AAHA 2021）","林辰柔醫師"],
+  ["2026-12-23","M","仁武院","",""," "],
+  ["2026-12-30","G","旗楠院","","犬肺高壓（ACVIM）",""],
+  // 2027（星期三 15:00–16:00）
+  ["2027-01-06","G","岡燕院","","",""],
+  ["2027-01-20","M","龜山院","","",""],
+  ["2027-02-03","X","","","春節連假暫停",""],
+  ["2027-02-24","M","仁武院","","",""],
+  ["2027-03-03","G","仁武院","","",""],
+  ["2027-03-31","M","旗楠院","","",""],
+  ["2027-04-07","C","","","",""],
+  ["2027-04-28","M","建國院","","",""],
+  ["2027-05-05","G","林口院","","",""],
+  ["2027-05-26","M","岡燕院","","",""],
+  ["2027-06-02","C","","","",""],
+  ["2027-06-23","M","林口院","","",""],
+  ["2027-07-07","G","旗楠院","","",""],
+  ["2027-07-21","M","鳳屏院","","",""],
+  ["2027-08-04","C","","","",""],
+  ["2027-08-18","M","民生院","","",""],
+  ["2027-09-01","G","建國院","","",""],
+  ["2027-09-29","M","龜山院","","",""],
+  ["2027-10-06","C","","","",""],
+  ["2027-10-27","M","仁武院","","",""],
+  ["2027-11-10","G","鳳屏院","","",""],
+  ["2027-11-24","M","旗楠院","","",""],
+  ["2027-12-08","G","龜山院","","",""],
+  ["2027-12-22","M","林口院","","",""],
+].map(([date,type,hosp,who,topic,lect]) => ({date,type,hosp,who:who.trim(),topic,lect:lect.trim()}));
+
+const WD = "日一二三四五六";
+const pad = n => String(n).padStart(2,"0");
+const now = new Date();
+const today = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+const nextItem = DATA.filter(r => r.date >= today && r.type !== "X").sort((a,b)=>a.date.localeCompare(b.date))[0];
+const years = [...new Set(DATA.map(r => r.date.slice(0,4)))].sort();
+const params = new URLSearchParams(location.hash.slice(1));
+const state = {
+  year: params.get("y") || (years.includes(today.slice(0,4)) && DATA.some(r=>r.date.startsWith(today.slice(0,4)) && r.date>=today) ? today.slice(0,4) : years.find(y => y > today.slice(0,4)) || years.at(-1)),
+  type: params.get("t") || "",
+  hosp: params.get("h") || "",
+};
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+function fmt(r){ const d = new Date(r.date+"T00:00:00"); return { md: `${d.getMonth()+1}/${d.getDate()}`, wd: `星期${WD[d.getDay()]}`, m: d.getMonth()+1 }; }
+
+function renderControls(){
+  const tabs = document.getElementById("tabs"); tabs.replaceChildren();
+  years.forEach(y => { const b = el("button", null, y); b.setAttribute("aria-pressed", y===state.year); b.onclick = () => { state.year = y; update(); }; tabs.append(b); });
+  const f = document.getElementById("filters"); f.replaceChildren();
+  [["","全部"],["G","Guideline"],["M","MM"],["C","病例討論"]].forEach(([k,label]) => {
+    const b = el("button", null, label); b.setAttribute("aria-pressed", k===state.type); b.onclick = () => { state.type = k; update(); }; f.append(b);
+  });
+  const s = document.getElementById("hosp");
+  if (s.options.length === 1) [...new Set(DATA.map(r=>r.hosp).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-Hant")).forEach(h => s.append(new Option(h,h)));
+  s.value = state.hosp; s.onchange = () => { state.hosp = s.value; update(); };
+}
+
+function rowEl(r){
+  const f = fmt(r), row = el("div", "row" + (r.date < today ? " past" : "") + (r === nextItem ? " is-next" : "") + (r.type==="X" ? " off" : ""));
+  const d = el("div","d",f.md); d.append(el("small",null,f.wd)); row.append(d);
+  row.append(el("span","t "+r.type,TYPES[r.type]));
+  const info = el("div","info"), top = el("div","top");
+  if (r.type === "X") top.append(el("span","tbd",r.topic));
+  else {
+    if (r.hosp) top.append(el("span","hosp",r.hosp));
+    if (r.who) top.append(document.createTextNode(r.who));
+    else top.append(el("span","tbd", r.type==="C" ? "報告醫師待排" : "報告醫師待定"));
+  }
+  info.append(top);
+  const sub = [r.topic && r.type!=="X" ? r.topic : "", r.lect ? `指導講師 ${r.lect}` : ""].filter(Boolean).join("｜");
+  if (sub) info.append(el("div","sub",sub));
+  row.append(info);
+  return row;
+}
+
+function update(){
+  location.replace("#" + new URLSearchParams(Object.entries({y:state.year,t:state.type,h:state.hosp}).filter(([,v])=>v)).toString());
+  renderControls();
+  const nx = document.getElementById("next"); nx.replaceChildren();
+  if (nextItem && !state.type && !state.hosp) {
+    const f = fmt(nextItem), box = el("div","next");
+    box.append(el("b",null,"下一場　"), document.createTextNode(`${nextItem.date.slice(0,4)}/${f.md}（${f.wd.slice(2)}）${TYPES[nextItem.type]}${nextItem.hosp ? "・"+nextItem.hosp : ""}${nextItem.who ? "・"+nextItem.who : ""}`));
+    nx.append(box);
+  }
+  document.getElementById("note").textContent = NOTES[state.year] || "";
+  const list = document.getElementById("list"); list.replaceChildren();
+  const rows = DATA.filter(r => r.date.startsWith(state.year) && (!state.type || r.type===state.type) && (!state.hosp || r.hosp===state.hosp)).sort((a,b)=>a.date.localeCompare(b.date) || a.type.localeCompare(b.type));
+  if (!rows.length) { list.append(el("div","empty","這個條件沒有場次")); return; }
+  let m = 0;
+  rows.forEach(r => { const f = fmt(r); if (f.m !== m) { m = f.m; list.append(el("h2","month",`${m} 月`)); } list.append(rowEl(r)); });
+}
+update();
+</script>
+</body>
+</html>
