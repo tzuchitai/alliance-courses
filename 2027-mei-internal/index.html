@@ -213,6 +213,22 @@ footer{margin-top:48px;padding-block:28px;border-top:1px solid var(--line);color
 .form-embed iframe{display:block;width:100%;height:1180px;border:0}
 .form-alt{font-size:14px;color:var(--muted);margin-top:8px}
 .form-alt a{color:var(--wine)}
+.ptable-wrap{overflow-x:auto}
+.ptable{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ptable th,.ptable td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+.ptable tr:last-child th,.ptable tr:last-child td{border-bottom:0}
+.ptable thead th{font-weight:700;color:var(--wine-ink);background:var(--tint)}
+.ptable thead th.eb{color:var(--wine)}
+.ptable small{display:block;font:500 13px var(--body);color:var(--muted);margin-top:2px}
+.ptable tbody th{font-weight:700;color:var(--wine-ink);width:32%}
+.ptable td{font:900 28px/1.2 var(--display);white-space:nowrap}
+.ptable td small{display:inline;margin-left:4px;font-size:14px}
+.ptable td.eb{background:var(--tint)}
+.ptable td.best{position:relative;color:var(--wine)}
+.ptable td .flag{display:inline-block;margin-left:8px;vertical-align:middle;background:var(--gold);color:#fff;font:700 12px var(--body);border-radius:999px;padding:2px 10px}
+.ptable tr.ally td{color:var(--wine-ink)}
+.pnote{color:var(--muted);font-size:14px;margin-top:8px}
+@media (max-width:560px){.ptable th,.ptable td{padding:12px 10px}.ptable td{font-size:22px}.ptable td .flag{display:block;margin:4px 0 0;width:max-content}}
 .pr .flag{position:absolute;top:-11px;right:14px;background:var(--gold);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px}
 .combo{margin-top:14px;background:var(--band);color:var(--band-fg);border-radius:var(--r);padding:22px 24px;display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:center}
 .combo h3{font:900 24px/1.3 var(--display)}
@@ -298,13 +314,15 @@ footer{margin-top:48px;padding-block:28px;border-top:1px solid var(--line);color
 
 <section id="price">
   <div class="sec-h"><span class="no">04</span><h2>報名方案</h2><span class="aside">每人價格，含兩天課程</span></div>
-  <div class="prices">
-    <div class="pr hl"><span class="flag">最划算</span><span class="k">聯盟醫師</span><span class="v">22,000<small>元</small></span><span class="d">可使用學習金折抵</span></div>
-    <div class="pr hl"><span class="flag">早鳥揪團</span><span class="k">早鳥團報</span><span class="v">22,000<small>元／人</small></span><span class="d">開課前 60 天完成報名與繳費，5 人以上一起報名</span></div>
-    <div class="pr"><span class="k">早鳥</span><span class="v">26,000<small>元</small></span><span class="d">開課前 60 天完成報名與繳費</span></div>
-    <div class="pr"><span class="k">團報 5 人以上</span><span class="v">25,000<small>元／人</small></span><span class="d">同院或跨院皆可，一起報名、一起繳費</span></div>
-    <div class="pr"><span class="k">一般</span><span class="v">28,000<small>元</small></span><span class="d">個人報名</span></div>
-  </div>
+  <div class="ptable-wrap"><table class="ptable">
+    <thead><tr><th></th><th class="eb">早鳥<small>開課前 60 天截止・限前 10 名</small></th><th>一般</th></tr></thead>
+    <tbody>
+      <tr><th>個人報名</th><td class="eb">26,000<small>元</small></td><td>29,500<small>元</small></td></tr>
+      <tr><th>團報<small>3 人以上，同院跨院皆可</small></th><td class="eb best">24,000<small>元／人</small><span class="flag">最優惠</span></td><td>27,000<small>元／人</small></td></tr>
+      <tr class="ally"><th>聯盟醫師<small>可使用學習金折抵</small></th><td colspan="2">22,000<small>元</small></td></tr>
+    </tbody>
+  </table></div>
+  <p class="pnote">越早報、越揪團越便宜。早鳥名額與截止日以先到者為準，完成繳費才算數。</p>
   <div class="combo">
     <div><h3>報名即加入協會，課後陪跑半年</h3>
       <p>報名本課程即成為台灣獸醫卓越永續發展協會贊助會員。課後半年內可持續參加梅醫師與聯盟的病例討論。</p></div>
