@@ -51,8 +51,9 @@ main{padding-block:18px 0}
 .order{margin-top:30px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
 .order h2{margin:0 0 4px;font:900 20px/1.3 var(--display);color:var(--wine-ink)}
 .order p{margin:0 0 12px;color:var(--muted);font-size:14px}
-.order ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 14px;counter-reset:n}
-.order li{counter-increment:n;display:flex;gap:10px;align-items:baseline;padding:4px 0;border-bottom:1px dashed var(--line)}
+.order ol{margin:0;padding:0;list-style:none;columns:2;column-gap:28px;counter-reset:n}
+@media (max-width:420px){.order ol{columns:1}}
+.order li{break-inside:avoid;counter-increment:n;display:flex;gap:10px;align-items:baseline;padding:4px 0;border-bottom:1px dashed var(--line)}
 .order li::before{content:counter(n);min-width:22px;text-align:right;font-weight:700;color:var(--wine-ink);font-variant-numeric:tabular-nums}
 .order li small{color:var(--muted);font-size:13px}
 .order li.later{color:var(--ink)}
@@ -160,10 +161,10 @@ const DATA = [
   ["2027-12-22","M","林口院","","",""],
 ].map(([date,type,hosp,who,topic,lect]) => ({date,type,hosp,who:who.trim(),topic,lect:lect.trim()}));
 
-// 2027 醫師報告順序：[醫師, 院所]（前段依教育中心指定，後段為其餘非院長醫師）
+// 2027 醫師報告順序：[醫師, 院所]（前 9 位依教育中心指定，後段為其餘非院長醫師）
 const ORDER = [
   ["羅雅云","建國院"],["張祐維","仁武院"],["楊采蓉","龜山院"],["項翊軒","林口院"],["明菊馨","旗楠院"],
-  ["蔡明霖","仁武院"],["林孟穎","鳳屏院"],["李文君","龜山院"],["林智湧","旗楠院"],["林芳如","仁武院"],
+  ["蔡明霖","仁武院"],["林孟穎","鳳屏院"],["李文君","龜山院"],["林芳如","仁武院"],
   ["徐昀","仁武院"],["鄭涵潔","龜山院"],["王柏翔","林口院"],["黃筠文","龜山院"],["吳泱醇","旗楠院"],
   ["吳蘇安","仁武院"],["葉姿伶","仁武院"],["邱子恩","旗楠院"],
 ];
@@ -230,7 +231,7 @@ function update(){
   rows.forEach(r => { const f = fmt(r); if (f.m !== m) { m = f.m; list.append(el("h2","month",`${m} 月`)); } list.append(rowEl(r)); });
   if (state.year === "2027" && !state.hosp && (!state.type || state.type === "C" || state.type === "M")) {
     const box = el("section","order"); box.id = "order";
-    box.append(el("h2",null,"醫師報告順序"), el("p",null,"依下列順序輪流報告；第 11 位起為其餘非院長醫師。"));
+    box.append(el("h2",null,"醫師報告順序"), el("p",null,"依下列順序輪流報告；第 10 位起為其餘非院長醫師。"));
     const ol = el("ol");
     ORDER.forEach(([name,h]) => { const li = el("li"); const span = el("span",null,`${name}醫師 `); span.append(el("small",null,h)); li.append(span); ol.append(li); });
     box.append(ol); list.append(box);
