@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="梅美倫醫師內科實作課｜台北辦公室（松江南京）｜兩天小班實作：輸液治療與內分泌疾病，每班 15 人，課後一年病例討論">
+<meta property="og:title" content="梅美倫醫師 內科實作課">
+<meta property="og:description" content="輸液治療＋內分泌疾病・兩天小班實作・每班 15 人・課後一年梅醫師病例討論｜台北辦公室（松江南京）">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>梅美倫醫師 內科實作課</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* Layout: 酒紅色課程海報抬頭 + 單欄閱讀流，每段一張「議程單」；下午分組用站別 × 時段矩陣 */
+:root{
+  --paper:#faf6f5; --surface:#ffffff; --tint:#f3e5e7; --ink:#2b1d20; --muted:#76646a; --line:#e7d9dc;
+  --wine:#7a1d31; --wine-ink:#7a1d31; --band:#5a1424; --band-fg:#fbeff1; --band-muted:#e4bcc5; --gold:#c08a2e;
+  --ok:#2f7a4f; --warn:#a2611a;
+  --display:"Noto Serif TC","Songti TC",serif;
+  --body:"Noto Sans TC","PingFang TC","Heiti TC",system-ui,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#171012; --surface:#21171a; --tint:#2f1d22; --ink:#f3e9eb; --muted:#b8a3a9; --line:#3a2a2f;
+  --wine:#c9566d; --wine-ink:#eba3b1; --band:#3e0d18; --band-fg:#fbeff1; --band-muted:#d9a9b4; --gold:#e0b25c;
+  --ok:#6cc495; --warn:#e3a55c; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#171012; --surface:#21171a; --tint:#2f1d22; --ink:#f3e9eb; --muted:#b8a3a9; --line:#3a2a2f;
+  --wine:#c9566d; --wine-ink:#eba3b1; --band:#3e0d18; --band-fg:#fbeff1; --band-muted:#d9a9b4; --gold:#e0b25c;
+  --ok:#6cc495; --warn:#e3a55c; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.7 var(--body);font-variant-numeric:tabular-nums}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;margin:0}
+a{color:var(--wine-ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* masthead */
+.top{background:var(--surface);border-bottom:4px solid var(--wine)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:14px;gap:12px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;line-height:1.2}
+.brand b{font:900 20px/1.2 var(--display);color:var(--wine-ink);letter-spacing:2px}
+.brand small{font-size:11px;letter-spacing:2.5px;color:var(--muted)}
+.days{font-size:14px;color:var(--muted)}
+.days b{color:var(--wine-ink);font-size:20px}
+.hero{background:var(--band);color:var(--band-fg);position:relative;overflow:hidden}
+.hero .wrap{padding-block:34px 30px;position:relative;z-index:1}
+.hero .meta{font-size:17px;color:var(--band-muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+.hero .meta b{color:var(--band-fg);font-size:20px}
+.hero h1{font:900 clamp(32px,6.4vw,58px)/1.15 var(--display);letter-spacing:3px;margin:10px 0 12px}
+.hero .tags{color:var(--band-muted);font-size:17px;letter-spacing:2px}
+.eye{position:absolute;right:-40px;top:50%;transform:translateY(-50%);width:340px;height:340px;opacity:.55;z-index:0}
+@media (max-width:640px){.eye{width:220px;height:220px;right:-70px;opacity:.3}}
+
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--paper);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--muted);font-size:15px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+nav.toc a:hover{background:var(--tint);color:var(--wine-ink)}
+
+section{padding-block:40px 8px;scroll-margin-top:56px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.sec-h .no{background:var(--wine);color:#fff;font-weight:700;font-size:14px;border-radius:8px;padding:2px 10px}
+.sec-h h2{font:900 26px/1.3 var(--display);color:var(--wine-ink);letter-spacing:1px}
+.sec-h .aside{margin-left:auto;color:var(--muted);font-size:14px}
+.lead{color:var(--muted);margin:-6px 0 16px;max-width:65ch}
+
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.row{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 22px;border-top:1px solid var(--line);align-items:center}
+.row:first-child{border-top:0}
+.row .t{font-weight:700;color:var(--wine-ink);font-size:17px}
+.row .w{min-width:0}
+.row .w b{display:block;font-size:18px}
+.row .w span{color:var(--muted);font-size:15px}
+.row.hi{background:var(--tint)}
+.row.soft .w b{font-weight:500;color:var(--muted)}
+.pm{margin-top:14px;background:var(--band);color:var(--band-fg);border-radius:var(--r);display:grid;grid-template-columns:150px 1fr;gap:16px;padding:22px}
+.pm .t{font-weight:700;font-size:20px;color:var(--band-fg)}
+.pm b{font:900 24px/1.3 var(--display);display:block}
+.pm span{color:var(--band-muted)}
+@media (max-width:600px){.row,.pm{grid-template-columns:1fr;gap:2px}}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid currentColor;color:var(--warn);margin-left:6px;vertical-align:2px}
+
+/* speakers */
+.lead-card{display:grid;grid-template-columns:auto 1fr;gap:22px;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.badge{display:inline-block;background:var(--tint);color:var(--wine-ink);font-weight:700;font-size:14px;border-radius:8px;padding:2px 12px}
+.lead-card h3{font:900 34px/1.2 var(--display);margin:8px 0}
+.lead-card h3 small{font:700 17px var(--body);color:var(--wine-ink);margin-left:6px}
+.lead-card ul{margin:0;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.lead-card .topic{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.monogram{width:96px;height:96px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font:900 40px var(--display)}
+@media (max-width:600px){.lead-card{grid-template-columns:1fr}.monogram{width:64px;height:64px;font-size:28px}}
+.cases{display:grid;gap:10px;margin-top:12px}
+.case{display:grid;grid-template-columns:170px 1fr;gap:18px;padding:18px 22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.case h4{margin:0;font:900 22px/1.3 var(--display)}
+.case .k{color:var(--wine-ink);font-size:14px}
+.case .q b{display:block;font-size:17px}
+.case .q span{color:var(--muted);font-size:15px}
+@media (max-width:600px){.case{grid-template-columns:1fr;gap:4px}}
+
+/* stations */
+.stations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.stations{grid-template-columns:1fr}}
+.st{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.st .n{font:900 15px var(--body);color:var(--wine-ink);letter-spacing:1px}
+.st h3{font:900 22px/1.3 var(--display)}
+.st p{margin:0;color:var(--muted);font-size:15px}
+.st .tas{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:15px}
+.st .tas b{color:var(--wine-ink)}
+.grid-wrap{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table.rot{border-collapse:collapse;width:100%;min-width:620px;font-size:15px}
+.rot th,.rot td{padding:10px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:middle}
+.rot thead th{border-top:0;color:var(--muted);font-weight:500;font-size:13px;letter-spacing:1px}
+.rot td.time{font-weight:700;color:var(--wine-ink);white-space:nowrap}
+.rot tr.band td{background:var(--tint);color:var(--ink);font-weight:500}
+.rot tr.sess td{background:var(--band);color:var(--band-fg);font-weight:700;letter-spacing:1px}
+.g{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;font-weight:900;color:#fff;margin-right:6px}
+.gA{background:#7a1d31}.gB{background:#2f5d7a}.gC{background:#8a6a1f}
+.pet{color:var(--muted);font-size:13px}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
+@media (max-width:760px){.groups{grid-template-columns:1fr}}
+.grp{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px}
+.grp .g{flex:none;margin-top:2px}
+.grp b{display:block}
+.grp span:not(.g){color:var(--muted);font-size:15px}
+.rules{margin-top:14px;display:grid;gap:6px;padding:16px 20px;border-left:4px solid var(--gold);background:var(--surface);border-radius:0 var(--r) var(--r) 0}
+.rules b{color:var(--wine-ink)}
+
+/* pets */
+.pets{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.pc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:2px}
+.pc .nm{font:900 24px/1.3 var(--display)}
+.pc .age{color:var(--muted);font-size:14px}
+.pc .slot{margin-top:6px;font-size:13px;font-weight:700;color:var(--wine-ink)}
+.paw{width:22px;height:22px;color:var(--gold)}
+
+/* form */
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;min-width:0}
+.card h3{font:900 20px/1.3 var(--display);margin-bottom:8px}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:14px;color:var(--muted);font-weight:500}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:480px){.f3{grid-template-columns:1fr}}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink);cursor:pointer;background:var(--paper)}
+.seg input{width:auto;accent-color:var(--wine)}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 18px;background:var(--wine);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--wine-ink);border:1px solid var(--wine);padding:7px 14px;font-size:14px}
+button:disabled{opacity:.55;cursor:default}
+.status{font-size:14px;color:var(--muted);min-height:1.4em}
+.status.ok{color:var(--ok)} .status.err{color:var(--warn)}
+.tally{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tally li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:4px;font-size:15px}
+.tally li b{color:var(--wine-ink)}
+.big{display:flex;gap:18px;margin-bottom:12px}
+.big div{font-size:13px;color:var(--muted)}
+.big b{display:block;font:900 30px/1.1 var(--display);color:var(--wine-ink)}
+.admin{margin-top:14px}
+.admin table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+.admin th,.admin td{padding:7px 8px;border-top:1px solid var(--line);text-align:left}
+.empty{color:var(--muted);font-size:15px}
+
+.plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.plan{grid-template-columns:1fr}}
+.plan .card p{margin:4px 0;color:var(--muted);font-size:15px}
+.plan .card p b{color:var(--ink)}
+
+.check{columns:2 220px;margin:0;padding-left:20px;color:var(--ink)}
+.check li{break-inside:avoid;margin-bottom:4px}
+.check small{color:var(--muted)}
+
+.mats{display:grid;gap:10px}
+.mat{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.mat b{display:block}
+.mat span{color:var(--muted);font-size:14px}
+.soon{font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:3px 12px;white-space:nowrap}
+a.go{display:inline-block;font:700 14px/1.4 var(--body);color:#fff;background:var(--wine);border-radius:999px;padding:5px 14px;text-decoration:none;white-space:nowrap;vertical-align:middle}
+a.go:hover{filter:brightness(1.1)}
+.card h3 a.go{font-size:13px;padding:3px 12px;margin-left:6px}
+@media (max-width:560px){.mat{grid-template-columns:1fr}.mat a.go,.mat .soon{justify-self:start}}
+
+footer{margin-top:48px;padding-block:28px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:no-preference){.eye circle.spin{transform-origin:170px 170px;animation:spin 60s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
+</style>
+<style>
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.why{grid-template-columns:1fr}}
+.why div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.why b{display:block;font:900 22px/1.3 var(--display);color:var(--wine-ink);margin-bottom:4px}
+.why span{color:var(--muted);font-size:15px}
+.day-h{font:900 20px var(--display);color:var(--wine-ink);margin:22px 0 10px}
+.prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.prices{grid-template-columns:1fr}}
+.pr{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:4px;position:relative}
+.pr.hl{border:2px solid var(--wine);background:var(--tint)}
+.pr .k{font-weight:700;color:var(--wine-ink)}
+.pr .v{font:900 32px/1.2 var(--display)}
+.pr .v small{font:500 15px var(--body);color:var(--muted);margin-left:4px}
+.pr .d{color:var(--muted);font-size:14px}
+.pr .flag{position:absolute;top:-11px;right:14px;background:var(--gold);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px}
+.combo{margin-top:14px;background:var(--band);color:var(--band-fg);border-radius:var(--r);padding:22px 24px;display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:center}
+.combo h3{font:900 24px/1.3 var(--display)}
+.combo p{margin:6px 0 0;color:var(--band-muted)}
+.combo .fee{text-align:right;color:var(--band-muted)}
+.combo .fee b{display:block;font:900 30px/1.2 var(--display);color:var(--band-fg)}
+@media (max-width:640px){.combo{grid-template-columns:1fr}.combo .fee{text-align:left}}
+.tbd{color:var(--warn);font-weight:700}
+.monogram.photo{overflow:hidden;background:var(--tint)}
+.monogram.photo img{width:100%;height:100%;object-fit:cover}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand"><b>聯盟獸醫教育中心</b><small>EDUCATION CENTER</small></div>
+  <div class="days">2027・日期待定</div>
+</div></header>
+<header class="hero"><div class="wrap">
+  <div class="meta"><b>兩天小班實作</b><span>台北辦公室（松江南京）</span><span>每班 15 人・兩班</span></div>
+  <h1>梅美倫醫師<br>內科實作課</h1>
+  <div class="tags">輸液治療 ／ 內分泌疾病 ／ 課後一年病例討論</div>
+</div></header>
+<nav class="toc" aria-label="頁面目錄"><div class="wrap">
+  <a href="#why">課程特色</a><a href="#agenda">兩天議程</a><a href="#faculty">講師</a><a href="#price">報名方案</a><a href="#seats">開班與名額</a><a href="#signup">報名方式</a>
+</div></nav>
+<main class="wrap">
+
+<section id="why">
+  <div class="sec-h"><span class="no">01</span><h2>課程特色</h2></div>
+  <div class="why">
+    <div><b>每班只收 15 人</b><span>講師能看到每個人的操作，當場修正。名額有限，額滿即截止。</span></div>
+    <div><b>兩天兩大主題</b><span>第一天輸液治療，第二天內分泌疾病。每天只有 09:00–10:30 講課，其餘時間都是分組計算與病例演練，最後討論學員自己的病例。</span></div>
+    <div><b>課後陪跑一年</b><span>加入卓越永續發展協會贊助會員，可持續參加梅醫師在聯盟體系內的病例討論一整年。</span></div>
+  </div>
+</section>
+
+<section id="agenda">
+  <div class="sec-h"><span class="no">02</span><h2>兩天議程</h2><span class="aside">每天 09:00–18:00，午休 1 小時</span></div>
+  <p class="lead">兩班內容相同，各上兩天。<span class="tbd">各時段主題為暫定，最後以梅醫師確認的版本為準。</span></p>
+  <h3 class="day-h">第一天　輸液治療</h3>
+  <div class="sheet">
+    <div class="row soft"><div class="t">08:30–09:00</div><div class="w"><b>報到</b></div></div>
+    <div class="row"><div class="t">09:00–10:30</div><div class="w"><b>講課：輸液治療與電解質</b><span>脫水與灌流評估、輸液種類選擇、復甦／補充／維持三階段計畫；鈉、鉀、磷與酸鹼重點</span></div></div>
+    <div class="row soft"><div class="t">10:30–10:40</div><div class="w"><b>休息 10 分鐘</b></div></div>
+    <div class="row"><div class="t">10:40–12:00</div><div class="w"><b>實作：輸液計畫計算</b><span>分組拿病例算出輸液速率與補鉀量，講師逐組講評</span></div></div>
+    <div class="row hi"><div class="t">12:00–13:00</div><div class="w"><b>午餐</b></div></div>
+    <div class="row"><div class="t">13:00–14:30</div><div class="w"><b>病例演練：電解質與酸鹼</b><span>講師逐步揭露病例，學員判讀血氣報告、決定下一步</span></div></div>
+    <div class="row soft"><div class="t">14:30–14:40</div><div class="w"><b>休息 10 分鐘</b></div></div>
+    <div class="row"><div class="t">14:40–16:10</div><div class="w"><b>病例演練：特殊病患的輸液</b><span>心臟病、腎臟病、低白蛋白，以及貓的輸液過量風險</span></div></div>
+    <div class="row soft"><div class="t">16:10–16:20</div><div class="w"><b>休息 10 分鐘</b></div></div>
+    <div class="row"><div class="t">16:20–18:00</div><div class="w"><b>學員病例討論</b><span>學員帶自己的輸液病例來討論</span></div></div>
+  </div>
+  <h3 class="day-h">第二天　內分泌疾病</h3>
+  <div class="sheet">
+    <div class="row"><div class="t">09:00–10:30</div><div class="w"><b>講課：內分泌疾病</b><span>犬貓糖尿病、腎上腺疾病（庫欣／愛迪生）、甲狀腺與高血鈣的診斷與治療重點</span></div></div>
+    <div class="row soft"><div class="t">10:30–10:40</div><div class="w"><b>休息 10 分鐘</b></div></div>
+    <div class="row"><div class="t">10:40–12:00</div><div class="w"><b>病例演練：犬貓糖尿病</b><span>胰島素選擇與調整，血糖曲線與連續血糖監測判讀</span></div></div>
+    <div class="row hi"><div class="t">12:00–13:00</div><div class="w"><b>午餐</b></div></div>
+    <div class="row"><div class="t">13:00–14:30</div><div class="w"><b>病例演練：糖尿病急症 DKA／HHS</b><span>把第一天的輸液與電解質用上：補鉀補磷、胰島素 CRI、校正鈉</span></div></div>
+    <div class="row soft"><div class="t">14:30–14:40</div><div class="w"><b>休息 10 分鐘</b></div></div>
+    <div class="row"><div class="t">14:40–16:10</div><div class="w"><b>病例演練：腎上腺、甲狀腺與高血鈣</b><span>檢驗怎麼選、結果怎麼判讀，腎上腺危象處置與高血鈣鑑別流程</span></div></div>
+    <div class="row soft"><div class="t">16:10–16:20</div><div class="w"><b>休息 10 分鐘</b></div></div>
+    <div class="row"><div class="t">16:20–18:00</div><div class="w"><b>學員病例討論與結業</b><span>學員帶自己的內分泌病例來討論</span></div></div>
+  </div>
+</section>
+
+<section id="faculty">
+  <div class="sec-h"><span class="no">03</span><h2>講師</h2></div>
+  <div class="lead-card">
+    <div class="monogram photo"><img src="mei.jpg" alt="梅美倫獸醫師" width="96" height="96"></div>
+    <div><span class="badge">主講</span><h3>梅美倫獸醫師<small>美國內科專科醫師</small></h3>
+      <ul>
+        <li>美國獸醫內科專科醫師（DACVIM, SAIM）</li>
+        <li>美國塔夫茲大學獸醫學博士</li>
+        <li>美國賓夕法尼亞大學小動物輪轉實習暨內科住院醫師訓練</li>
+        <li>前美國科羅拉多州立大學小動物內科臨床助理教授</li>
+      </ul>
+      <div class="topic"><b>專長</b>　小動物內科、內分泌疾病、感染性疾病、貓科醫學</div></div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="sec-h"><span class="no">04</span><h2>報名方案</h2><span class="aside">每人價格，含兩天課程</span></div>
+  <div class="prices">
+    <div class="pr hl"><span class="flag">最划算</span><span class="k">聯盟醫師</span><span class="v">20,000<small>元</small></span><span class="d">可使用學習金折抵</span></div>
+    <div class="pr hl"><span class="flag">揪團</span><span class="k">團報 5 人以上</span><span class="v">20,000<small>元／人</small></span><span class="d">同院或跨院皆可，一起報名、一起繳費</span></div>
+    <div class="pr"><span class="k">早鳥</span><span class="v">22,000<small>元</small></span><span class="d">開課前 60 天完成報名與繳費</span></div>
+    <div class="pr"><span class="k">一般</span><span class="v">25,000<small>元</small></span><span class="d">個人報名</span></div>
+  </div>
+  <div class="combo">
+    <div><h3>加入協會，課後陪跑一年</h3>
+      <p>報名學員可同時加入卓越永續發展協會贊助會員，一年內持續參加梅醫師在聯盟體系內的病例討論，回到自己醫院遇到的病例也能繼續問。</p></div>
+    <div class="fee">入會費 3,000＋年費 2,000<b>5,000 元</b>第一年</div>
+  </div>
+</section>
+
+<section id="seats">
+  <div class="sec-h"><span class="no">05</span><h2>開班與名額</h2></div>
+  <div class="rules">
+    <div><b>兩班・每班 15 人</b>：第一班額滿後開放第二班，內容相同。</div>
+    <div><b>依繳費順序錄取</b>：完成繳費才保留名額，額滿後可登記候補。</div>
+    <div><b>最低開班人數</b>：每班未滿 10 人不開班，已繳費用全額退還。</div>
+    <div><b>退費辦法</b>：<span class="tbd">待公告</span></div>
+  </div>
+</section>
+
+<section id="signup">
+  <div class="sec-h"><span class="no">06</span><h2>報名方式</h2></div>
+  <p class="lead"><span class="tbd">上課日期、報名連結與繳費方式公告後會更新在這裡。</span>聯盟醫師請先跟院長確認學習金使用。</p>
+</section>
+
+</main>
+<footer><div class="wrap">聯盟獸醫教育中心 Alliance Education Center ｜ 台北辦公室（松江南京）｜ 梅美倫醫師內科實作課</div></footer>
+</body>
+</html>
