@@ -4569,7 +4569,15 @@ async function nutLibSave(food,quiet){const c=nutLibClean(food);if(!c.name){if(!
   nutLibRefresh();if(!quiet)toast(old?`已更新飼料庫：${c.name}`:`已存入飼料庫：${c.name}`);return true}
 async function nutLibDel(id){const f=NUT_LIB.find(x=>x.id===id);if(!f||!confirm(`從飼料庫刪除「${f.name}」？`))return;
   NUT_LIB=NUT_LIB.filter(x=>x.id!==id);nutLibCache();if(NUT_LIBDB){try{await NUT_LIBDB.collection('nutfoods').doc(id).delete()}catch(e){}}nutLibRefresh()}
-function nutLibOpts(){return `<option value="">從飼料庫加入…（${NUT_LIB.length} 種）</option>`+NUT_LIB.map(f=>`<option value="${esc(f.id)}">${esc(f.name)}${nutNum(f.kcal)>0?` · ${esc(f.kcal)} kcal/kg`:nutNum(f.unit)>0?` · ${esc(f.unit)} kcal/${esc(f.un||'份')}`:''}</option>`).join('')}
+const nutLocked=()=>!!(window.US_NUTENC&&!NUT_LIB.some(f=>String(f.id).startsWith('imp-')));
+async function nutLibUnlock(){const E=window.US_NUTENC;if(!E)return;const pw=prompt(`輸入院內飼料庫密碼（解鎖後這台電腦會記住 ${E.n} 種飼料）`);if(!pw)return;
+  const u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  try{const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(E.s),iterations:E.it,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+    const L=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(E.i)},key,u(E.c))));
+    const have=new Set(NUT_LIB.map(f=>f.id));let n=0;L.forEach(f=>{if(!have.has(f.id)){NUT_LIB.push({...nutLibClean(f),id:f.id});n++}});
+    nutLibSort();nutLibCache();nutLibRefresh();renderNut();toast(`已解鎖院內飼料庫，加入 ${n} 種`)}catch(e){toast('密碼錯誤，無法解鎖')}}
+function nutLibOpts(){return `<option value="">從飼料庫加入…（${NUT_LIB.length} 種）</option>`+(nutLocked()?`<option value="__unlock">🔒 輸入密碼載入院內飼料庫（${window.US_NUTENC.n} 種）</option>`:'')+NUT_LIB.map(f=>`<option value="${esc(f.id)}">${esc(f.name)}${nutNum(f.kcal)>0?` · ${esc(f.kcal)} kcal/kg`:nutNum(f.unit)>0?` · ${esc(f.unit)} kcal/${esc(f.un||'份')}`:''}</option>`).join('')}
 function nutLibListHTML(){const q=NUT_LIBQ.trim().toLowerCase(),L=NUT_LIB.filter(f=>!q||String(f.name).toLowerCase().includes(q));
   if(!NUT_LIB.length)return '<p class="hint">飼料庫還是空的。可用上方按鈕匯入，或在上面任何一行按「存入飼料庫」。</p>';
   const bl={asfed:'% 原物料',dm:'% 乾物重','100kcal':'每 100 kcal',cup:'每單位'};
@@ -4763,6 +4771,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.dataset)return;
   if(t.dataset.k==='nut'&&t.dataset.f==='cal.fac'){renderNut()}
   if(t.dataset.nutocr){const fs=[...t.files];t.value='';nutOcr(fs,t.dataset.nutocr)}
   if(t.dataset.nutlibfile){const f=t.files[0];t.value='';if(f)nutLibImportFile(f)}
+  if(t.dataset.nutlibpick&&t.value==='__unlock'){t.value='';nutLibUnlock();return}
   if(t.dataset.nutlibpick){const id=t.value;t.value='';const f=NUT_LIB.find(x=>x.id===id);if(!f)return;const k=t.dataset.nutlibpick,A=k==='cur'?S.nut.cur:k==='alt'?(S.nut.food.alt||(S.nut.food.alt=[])):S.nut.food.items,food={...nutBlankFood(),...nutLibClean(f)};
     const bi=A.findIndex(r=>nutFoodEmpty(r)&&!(nutNum(r.amt)>0));if(bi>=0)Object.assign(A[bi],food);else A.push({...food,...(k==='cur'?{amt:'',au:'g'}:{share:''})});renderNut();changed('nut');toast(`已加入：${f.name}`)}
   if(t.dataset.k==='nut'&&/^cur\.\d+\.au$/.test(t.dataset.f||''))nutRefresh()});
