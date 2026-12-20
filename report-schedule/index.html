@@ -43,7 +43,7 @@ main{padding-block:18px 0}
 .d{font-weight:700;font-variant-numeric:tabular-nums;color:var(--wine-ink)}
 .d small{display:block;font-weight:400;color:var(--muted);font-size:13px}
 .t{justify-self:start;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
-.G{background:var(--g-bg);color:var(--g-fg)}.M{background:var(--m-bg);color:var(--m-fg)}.C{background:var(--c-bg);color:var(--c-fg)}.X{color:var(--x-fg);border:1px solid var(--line)}
+.G{background:var(--g-bg);color:var(--g-fg)}.M{background:var(--m-bg);color:var(--m-fg)}.C{background:var(--c-bg);color:var(--c-fg)}.X{color:var(--x-fg);border:1px solid var(--line)}.S{color:var(--wine-ink);border:1px solid var(--wine)}
 .info .top{font-weight:700}
 .info .top .hosp{color:var(--wine-ink);margin-right:8px}
 .info .sub{color:var(--muted);font-size:14px}
@@ -81,7 +81,7 @@ footer a{color:var(--wine-ink)}
 </main>
 <footer><div class="wrap">資料來源：教育中心 Guideline 共筆表、全院死亡與合併症討論會紀錄表。日期如有異動以教育中心公告為準。<br>← 回到 <a href="../">課程列表</a>｜<a href="https://tzuchitai.github.io/">網站目錄</a></div></footer>
 <script>
-const TYPES = { G: "Guideline", M: "MM", C: "病例討論", X: "暫停" };
+const TYPES = { G: "Guideline", M: "MM", C: "病例討論", S: "特別場", X: "暫停" };
 const NOTES = {
   "2027": "2027 全部場次為星期三 15:00–16:00。自 2027 年起，每場會由總部與黃聰圍醫師先跟大家快速說明事項。醫師報告順序列在最下方。",
   "2026": "",
@@ -132,8 +132,8 @@ const DATA = [
   ["2026-10-28","G","仁武院","吳蘇安","貓口腔照護（Feline VMA 2025）","孫全醫師"],
   ["2026-11-18","M","民生院","謝珮瑜","",""],
   ["2026-11-25","G","龜山院","黃筠文","營養與體重管理（AAHA 2021）","林辰柔醫師"],
-  ["2026-12-23","M","仁武院","",""," "],
-  ["2026-12-30","G","旗楠院","","犬肺高壓（ACVIM）",""],
+  ["2026-12-23","S","","","2026 報告回顧・公布 2027 報告順序",""],
+  ["2026-12-30","S","","","黃聰圍醫師與醫師年終談話",""],
   // 2027（星期三 15:00–16:00）
   ["2027-01-06","G","岡燕院","","",""],
   ["2027-01-20","M","龜山院","","",""],
@@ -202,13 +202,14 @@ function rowEl(r){
   row.append(el("span","t "+r.type,TYPES[r.type]));
   const info = el("div","info"), top = el("div","top");
   if (r.type === "X") top.append(el("span","tbd",r.topic));
+    else if (r.type === "S") top.append(document.createTextNode(r.topic));
   else {
     if (r.hosp) top.append(el("span","hosp",r.hosp));
     if (r.who) top.append(document.createTextNode(r.who));
     else top.append(el("span","tbd", r.type==="C" ? "依醫師報告順序" : "報告醫師待定"));
   }
   info.append(top);
-  const sub = [r.date >= "2027" && r.type!=="X" ? "總部與黃聰圍醫師快速說明" : "", r.topic && r.type!=="X" ? r.topic : "", r.lect ? `指導講師 ${r.lect}` : ""].filter(Boolean).join("｜");
+  const sub = [r.date >= "2027" && r.type!=="X" ? "總部與黃聰圍醫師快速說明" : "", r.topic && r.type!=="X" && r.type!=="S" ? r.topic : "", r.lect ? `指導講師 ${r.lect}` : ""].filter(Boolean).join("｜");
   if (sub) info.append(el("div","sub",sub));
   row.append(info);
   return row;
@@ -220,7 +221,7 @@ function update(){
   const nx = document.getElementById("next"); nx.replaceChildren();
   if (nextItem && !state.type && !state.hosp) {
     const f = fmt(nextItem), box = el("div","next");
-    box.append(el("b",null,"下一場　"), document.createTextNode(`${nextItem.date.slice(0,4)}/${f.md}（${f.wd.slice(2)}）${TYPES[nextItem.type]}${nextItem.hosp ? "・"+nextItem.hosp : ""}${nextItem.who ? "・"+nextItem.who : ""}`));
+    box.append(el("b",null,"下一場　"), document.createTextNode(`${nextItem.date.slice(0,4)}/${f.md}（${f.wd.slice(2)}）${nextItem.type==="S" ? nextItem.topic : TYPES[nextItem.type]}${nextItem.hosp ? "・"+nextItem.hosp : ""}${nextItem.who ? "・"+nextItem.who : ""}`));
     nx.append(box);
   }
   document.getElementById("note").textContent = NOTES[state.year] || "";
