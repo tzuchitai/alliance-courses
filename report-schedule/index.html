@@ -348,6 +348,43 @@ function update(){
   }
 }
 update();
+
+/* 共筆表同步：兩張試算表的「網站用（公開）」分頁「發布到網路」成 CSV 後，把網址填在這裡。
+   讀到的 2027 Guideline／病例討論／MM 會取代上面 DATA 裡同類型的 2027 場次；讀不到就維持上面的資料。 */
+const SHEET_CSV = [
+  "", // 聯盟guideline 共筆 → 2027 guideline、2027 病例討論
+  "", // 全院死亡與合併症討論會 → 2027MM
+];
+function parseCSV(t){
+  const rows=[]; let row=[], cell="", q=false;
+  for (let i=0;i<t.length;i++){ const c=t[i];
+    if (q){ if (c==='"'){ if (t[i+1]==='"'){cell+='"';i++;} else q=false; } else cell+=c; }
+    else if (c==='"') q=true; else if (c===','){row.push(cell);cell="";}
+    else if (c==='\n'){row.push(cell);rows.push(row);row=[];cell="";} else if (c!=='\r') cell+=c; }
+  if (cell||row.length){row.push(cell);rows.push(row);}
+  return rows;
+}
+function normDate(v){ const m=String(v).trim().match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/); return m ? `${m[1]}-${pad(m[2])}-${pad(m[3])}` : ""; }
+async function syncSheets(){
+  const got=[];
+  await Promise.all(SHEET_CSV.filter(Boolean).map(async url => {
+    try {
+      const res = await fetch(url, {cache:"no-store"}); if (!res.ok) return;
+      parseCSV(await res.text()).slice(1).forEach(([date,type,hosp,who,topic,lect]) => {
+        date = normDate(date||""); type=(type||"").trim();
+        if (!date.startsWith("2027") || !"GMC".includes(type) || !type) return;
+        got.push({date,type,hosp:(hosp||"").trim(),who:(who||"").trim().replace(/醫師$/,""),topic:(topic||"").trim(),lect:(lect||"").trim()});
+      });
+    } catch(e) {}
+  }));
+  const types=[...new Set(got.map(r=>r.type))]; if (!types.length) return;
+  const merged=[]; got.forEach(r => { const o=merged.find(x=>x.date===r.date&&x.type===r.type&&x.hosp===r.hosp);
+    if (o){ if (r.who && !o.who.split("、").includes(r.who)) o.who=o.who?o.who+"、"+r.who:r.who; } else merged.push(r); });
+  for (let i=DATA.length-1;i>=0;i--) if (DATA[i].date.startsWith("2027") && types.includes(DATA[i].type)) DATA.splice(i,1);
+  DATA.push(...merged); DATA.sort((a,b)=>a.date.localeCompare(b.date));
+  update();
+}
+syncSheets();
 </script>
 </body>
 </html>
