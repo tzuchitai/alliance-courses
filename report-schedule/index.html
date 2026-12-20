@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
-/* 更新資料：改最下面 DATA，每列 [日期, 類型 G/M/C/X, 院所, 報告醫師, 主題, 指導講師] */
+/* 更新資料：改最下面 DATA，每列 [日期, 類型 G/M/C/E/S/X, 院所, 報告醫師, 主題, 指導講師] */
 :root{--bg:#faf6f5;--surface:#fff;--ink:#2b1d20;--muted:#76646a;--line:#e7d9dc;--wine:#7a1d31;--wine-ink:#7a1d31;--band:#5a1424;--band-fg:#fbeff1;--band-muted:#e4bcc5;
   --g-bg:#f6dfb3;--g-fg:#7a4a06;--m-bg:#f3dde2;--m-fg:#7a1d31;--c-bg:#fff59a;--c-fg:#5c5400;--x-fg:#8a7f82;--next:#2f7a4f;
   --display:"Noto Serif TC","Songti TC",serif;--body:"Noto Sans TC","PingFang TC",system-ui,sans-serif}
@@ -43,7 +43,8 @@ main{padding-block:18px 0}
 .d{font-weight:700;font-variant-numeric:tabular-nums;color:var(--wine-ink)}
 .d small{display:block;font-weight:400;color:var(--muted);font-size:13px}
 .t{justify-self:start;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
-.G{background:var(--g-bg);color:var(--g-fg)}.M{background:var(--m-bg);color:var(--m-fg)}.C{background:var(--c-bg);color:var(--c-fg)}.X{color:var(--x-fg);border:1px solid var(--line)}.S{color:var(--wine-ink);border:1px solid var(--wine)}
+.G{background:var(--g-bg);color:var(--g-fg)}.M{background:var(--m-bg);color:var(--m-fg)}.C{background:var(--c-bg);color:var(--c-fg)}.X{color:var(--x-fg);border:1px solid var(--line)}.S{color:var(--wine-ink);border:1px solid var(--wine)}.E{background:#dcebf5;color:#1d4f73}
+@media (prefers-color-scheme:dark){.E{background:#16334a;color:#a9d2ef}}
 .info .top{font-weight:700}
 .info .top .hosp{color:var(--wine-ink);margin-right:8px}
 .info .sub{color:var(--muted);font-size:14px}
@@ -67,7 +68,7 @@ footer a{color:var(--wine-ink)}
 <header class="hero"><div class="wrap">
   <div class="eyebrow">ALLIANCE EDUCATION CENTER</div>
   <h1>報告順序</h1>
-  <p>Guideline 讀書會・MM 死亡與合併症討論會・病例討論｜各分院輪流報告</p>
+  <p>Guideline 讀書會・MM 死亡與合併症討論會・病例討論・眼科討論會｜各分院輪流報告</p>
 </div></header>
 <div class="bar"><div class="wrap">
   <div class="tabs" id="tabs" role="group" aria-label="年份"></div>
@@ -81,7 +82,7 @@ footer a{color:var(--wine-ink)}
 </main>
 <footer><div class="wrap">資料來源：教育中心 Guideline 共筆表、全院死亡與合併症討論會紀錄表。日期如有異動以教育中心公告為準。<br>← 回到 <a href="../">課程列表</a>｜<a href="https://tzuchitai.github.io/">網站目錄</a></div></footer>
 <script>
-const TYPES = { G: "Guideline", M: "MM", C: "病例討論", S: "特別場", X: "暫停" };
+const TYPES = { G: "Guideline", M: "MM", C: "病例討論", E: "眼科討論會", S: "特別場", X: "暫停" };
 const NOTES = {
   "2027": "2027 全部場次為星期三 15:00–16:00。自 2027 年起，每場會由總部與黃聰圍醫師先跟大家快速說明事項。醫師報告順序列在最下方。",
   "2026": "",
@@ -110,6 +111,22 @@ const DATA = [
   ["2025-10-29","G","林口院","王柏翔","麻醉與監測（AAHA 2020）","高儀楓醫師"],
   ["2025-11-26","G","旗楠院","林智湧／劉邦賢／明菊馨／邱子恩／吳泱醇","貓心肌病（ACVIM 2020）","黃柏惠醫師"],
   ["2025-12-31","G","仁武院","張祐維","輸液治療（AAHA 2024）","林家妤醫師"],
+  ["2025-05-21","C","","羅雅云","",""],
+  ["2025-06-11","C","","葉姿伶","",""],
+  ["2025-07-02","C","","劉邦賢","",""],
+  ["2025-07-23","C","","鄧卓翎","",""],
+  ["2025-07-30","C","","黃珮晴","",""],
+  ["2025-08-20","C","","鄭畬心","",""],
+  ["2025-08-27","C","","王柏翔","",""],
+  ["2025-09-10","C","","林芷儀","",""],
+  ["2025-09-24","C","","王柏翔","",""],
+  ["2025-10-22","C","","吳蘇安","",""],
+  ["2025-10-29","C","","蔡介文","",""],
+  ["2025-11-12","C","","蔡明霖","",""],
+  ["2025-11-26","C","","邱子恩","",""],
+  ["2025-12-24","C","","張祐維","",""],
+  ["2025-12-31","C","","林芳如","",""],
+  ["2025-09-10","E","","蔡文智醫師","晚上 22:00–23:00・線上",""],
   // 2026
   ["2026-01-21","M","龜山院","戴子綺","",""],
   ["2026-01-28","G","龜山院","黃筠文／楊凱丰","內分泌疾病（AAHA 2023）","宋子揚醫師"],
@@ -134,6 +151,35 @@ const DATA = [
   ["2026-11-25","G","龜山院","黃筠文","營養與體重管理（AAHA 2021）","林辰柔醫師"],
   ["2026-12-23","S","","","2026 報告回顧・公布 2027 報告順序",""],
   ["2026-12-30","S","","","黃聰圍醫師與醫師年終談話",""],
+  ["2026-02-04","C","","楊凱丰","",""],
+  ["2026-02-04","C","","羅雅云","",""],
+  ["2026-03-18","C","","王柏翔","",""],
+  ["2026-04-22","C","","張祐維","",""],
+  ["2026-05-20","C","","吳蘇安","",""],
+  ["2026-06-10","C","","鄭涵潔","",""],
+  ["2026-07-22","C","","岳漢青","",""],
+  ["2026-08-19","C","","鄭畬心","",""],
+  ["2026-09-09","C","","林芳如","",""],
+  ["2026-10-21","C","","明菊馨","",""],
+  ["2026-11-18","C","","葉姿伶","",""],
+  ["2026-01-07","E","","蔡文智醫師","晚上 22:00–23:00・線上",""],
+  ["2026-01-21","E","","蔡文智醫師","晚上 22:00–23:00・線上",""],
+  ["2026-02-04","E","","蔡文智醫師","晚上 22:00–23:00・線上",""],
+  ["2026-02-25","E","","蔡文智醫師","晚上 22:00–23:00・線上",""],
+  ["2026-03-11","E","","蔡文智醫師","晚上 22:00–23:00・線上",""],
+  ["2026-03-25","E","","蔡文智醫師","晚上 22:00–23:00・線上",""],
+  ["2026-04-08","E","","蔡文智醫師","晚上 22:00–23:00・線上",""],
+  ["2026-04-22","E","","蔡文智醫師","晚上 22:00–23:00・線上",""],
+  ["2026-05-06","E","","蔡文智醫師","晚上 22:00–23:00・線上",""],
+  ["2026-05-27","E","","蔡文智醫師","晚上 22:00–23:00・線上",""],
+  ["2026-06-03","E","","蔡文智醫師","晚上 22:00–23:00・線上",""],
+  ["2026-06-17","E","","蔡文智醫師","晚上 22:00–23:00・線上",""],
+  ["2026-11-04","E","","蔡文智醫師","晚上 22:00–23:00・線上",""],
+  ["2026-11-18","E","","蔡文智醫師","晚上 22:00–23:00・線上",""],
+  ["2026-12-02","E","","蔡文智醫師","晚上 22:00–23:00・線上",""],
+  ["2026-12-16","E","","蔡文智醫師","晚上 22:00–23:00・線上",""],
+  ["2026-12-30","E","","蔡文智醫師","晚上 22:00–23:00・線上",""],
+  ["2026-12-09","E","仁武院","蔡文智醫師／聯盟眼科醫師團隊","眼科實作課：設備原理・病例分享・分組實作（09:30–17:00）",""],
   // 2027（星期三 15:00–16:00）
   ["2027-01-06","M","龜山院","","",""],
   ["2027-01-20","G","岡燕院","","",""],
@@ -188,7 +234,7 @@ function renderControls(){
   const tabs = document.getElementById("tabs"); tabs.replaceChildren();
   years.forEach(y => { const b = el("button", null, y); b.setAttribute("aria-pressed", y===state.year); b.onclick = () => { state.year = y; update(); }; tabs.append(b); });
   const f = document.getElementById("filters"); f.replaceChildren();
-  [["","全部"],["G","Guideline"],["M","MM"],["C","病例討論"]].forEach(([k,label]) => {
+  [["","全部"],["G","Guideline"],["M","MM"],["C","病例討論"],["E","眼科討論會"]].forEach(([k,label]) => {
     const b = el("button", null, label); b.setAttribute("aria-pressed", k===state.type); b.onclick = () => { state.type = k; update(); }; f.append(b);
   });
   const s = document.getElementById("hosp");
