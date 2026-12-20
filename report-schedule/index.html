@@ -56,7 +56,7 @@ main{padding-block:18px 0}
 .order li{break-inside:avoid;counter-increment:n;display:flex;gap:10px;align-items:baseline;padding:4px 0;border-bottom:1px dashed var(--line)}
 .order li::before{content:counter(n);min-width:22px;text-align:right;font-weight:700;color:var(--wine-ink);font-variant-numeric:tabular-nums}
 .order li small{color:var(--muted);font-size:13px}
-.order li.later{color:var(--ink)}
+.order li .when{margin-left:auto;font-size:14px;color:var(--next);font-variant-numeric:tabular-nums;white-space:nowrap}
 .empty{color:var(--muted);padding:30px 0;text-align:center}
 @media (max-width:600px){.row{grid-template-columns:78px 1fr;gap:4px 12px}.row .info{grid-column:1/-1}}
 footer{margin-top:36px;padding-block:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
@@ -233,7 +233,12 @@ function update(){
     const box = el("section","order"); box.id = "order";
     box.append(el("h2",null,"醫師報告順序"), el("p",null,"依下列順序輪流報告；第 10 位起為其餘非院長醫師。"));
     const ol = el("ol");
-    ORDER.forEach(([name,h]) => { const li = el("li"); const span = el("span",null,`${name}醫師 `); span.append(el("small",null,h)); li.append(span); ol.append(li); });
+    ORDER.forEach(([name,h]) => {
+      const li = el("li"); const span = el("span",null,`${name}醫師 `); span.append(el("small",null,h)); li.append(span);
+      const slot = DATA.find(r => r.date.startsWith("2027") && r.who === name);
+      if (slot) { const f = fmt(slot); li.append(el("b","when",`${f.md}（${f.wd.slice(2)}）`)); }
+      ol.append(li);
+    });
     box.append(ol); list.append(box);
   }
 }
