@@ -74,7 +74,7 @@ footer a{color:var(--wine-ink)}
 <script>
 const TYPES = { G: "Guideline", M: "MM", C: "病例討論", X: "暫停" };
 const NOTES = {
-  "2027": "2027 全部場次為星期三 15:00–16:00。報告醫師與題目確定後再補上。",
+  "2027": "2027 全部場次為星期三 15:00–16:00。自 2027 年起，每場會由總部與黃醫師先跟大家快速說明事項。報告醫師與題目確定後再補上。",
   "2026": "",
   "2025": "",
 };
@@ -192,7 +192,7 @@ function rowEl(r){
     else top.append(el("span","tbd", r.type==="C" ? "報告醫師待排" : "報告醫師待定"));
   }
   info.append(top);
-  const sub = [r.topic && r.type!=="X" ? r.topic : "", r.lect ? `指導講師 ${r.lect}` : ""].filter(Boolean).join("｜");
+  const sub = [r.date >= "2027" && r.type!=="X" ? "總部與黃醫師快速說明" : "", r.topic && r.type!=="X" ? r.topic : "", r.lect ? `指導講師 ${r.lect}` : ""].filter(Boolean).join("｜");
   if (sub) info.append(el("div","sub",sub));
   row.append(info);
   return row;
