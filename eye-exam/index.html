@@ -442,6 +442,7 @@ details summary{cursor:pointer;font-weight:700}
 .rpt-nut .bt tr.fH td:last-child{color:#B42318;font-weight:700}
 .rpt-nut .bt td{padding:3px 6px;font-size:11px}
 .rpt-dm .hsec.dmwarn{color:#B42318}.dmtj{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:6px 0;background:var(--bg)}.dmtj summary{cursor:pointer;font-weight:700}.dmtj ul{margin:6px 0 2px;padding-left:20px}.dmtj li{margin:3px 0}
+.erxal{background:#FDEBE3;border:1px solid #E9A98C;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13px;line-height:1.6;color:#5A2A14}.erxal .hi{font-weight:700;color:#A3271B}.erxlib{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 8px}.erxlib summary{cursor:pointer;font-weight:700}.erxsheet table{border-collapse:collapse;width:100%;min-width:520px;margin:6px 0}.erxsheet td,.erxsheet th{border-bottom:1px solid #F3D9A4;padding:5px 6px;text-align:left;vertical-align:top}.erxsheet td:first-child{width:22%}.erxsheet .no{color:#A3271B}
 .dmtip{background:#FFF8E6;border:1px solid #F3D9A4;border-radius:10px;padding:6px 12px;margin:2px 0 10px;font-size:13px;line-height:1.6;color:#5A4410}.dmtip summary{cursor:pointer;font-weight:700;color:#8A5A00}.dmtip ul{margin:4px 0 2px 18px;padding:0}.dmtip li{margin:2px 0}
 .dmchk{margin:4px 0 6px 18px;padding:0;font-size:13px;line-height:1.6}.dmchk li.bad{color:var(--warn)}
 .dmdoc{margin:4px 0 8px 18px;padding:0;font-size:13px;line-height:1.6}.dmdoc li{margin:2px 0}
@@ -2705,15 +2706,120 @@ function eyeRx(){const st=S.eye;st.rx=st.rx||{};['od','os'].forEach(e=>{st.rx[e]
   if(!Array.isArray(st.rx.notes))st.rx.notes=[];if(st.rx.other==null)st.rx.other='';return st.rx}
 const eyeRxItems=e=>eyeRx()[e].items.filter(x=>String(x.drug||'').trim());
 function eyeRxLines(e){const r=eyeRx()[e],its=eyeRxItems(e);if(!its.length&&!String(r.freq||'').trim())return null;
-  return {head:`${e==='od'?'右眼':'左眼'}　眼藥${String(r.freq||'').trim()||'＿＿＿＿'}`,items:its.map((x,i)=>`${i+1}. ${i?`間隔 ${String(x.gap||'').trim()||'5'} 分鐘後　`:''}${String(x.drug).trim()}`)}}
+  return {head:`${e==='od'?'右眼':'左眼'}　眼藥${String(r.freq||'').trim()||(its.length&&its.every(x=>String(x.f||'').trim())?'（頻率寫在每種藥後面）':'＿＿＿＿')}`,items:its.map((x,i)=>`${i+1}. ${i?`間隔 ${String(x.gap||'').trim()||'5'} 分鐘後　`:''}${String(x.drug).trim()}${String(x.f||'').trim()?'，'+String(x.f).trim():''}`)}}
 function eyeRxNotes(){const r=eyeRx();return [...EYE_RX_NOTES.filter(n=>r.notes.includes(n)),...lines(r.other)]}
+/* 常用眼藥與醫師小抄：小抄只在編輯畫面，不進報告、PDF 或複製文字。[名稱, 用途, 參考頻率, 避免／注意] */
+const EYE_LIB=[
+['抗生素',[
+ ['Tobramycin 0.3% 眼藥水（抗生素）','革蘭陰性菌、綠膿桿菌；鏈球菌較弱','淺層潰瘍預防：一天 3–6 次；嚴重感染初期每 1–2 小時','點太密會傷角膜上皮、癒合變慢，控制後就減量'],
+ ['Gentamicin 0.3% 眼藥水（抗生素）','革蘭陰性菌；綠膿桿菌抗藥較多','一天 3–6 次','高濃度、點太密會傷角膜上皮'],
+ ['Ofloxacin 0.3% 眼藥水（抗生素）','廣效，含綠膿桿菌；感染性或溶解性潰瘍','一天 3–4 次；嚴重感染初期加密由醫師決定','Merck：潰瘍時比每 6 小時更密，可能傷上皮、加重溶解。不當一般紅眼的第一線'],
+ ['Ciprofloxacin 0.3% 眼藥水（抗生素）','同 ofloxacin','一天 3–4 次','同 ofloxacin'],
+ ['Levofloxacin 0.5% 眼藥水（抗生素）','同類（fluoroquinolone）','一天 3–4 次','同 ofloxacin'],
+ ['Chloramphenicol 0.5% 眼藥水（抗生素）','革蘭陽性菌、披衣菌、黴漿菌；可穿透角膜','一天 3–6 次','不能拿來治綠膿桿菌。點藥的人要戴手套或洗手'],
+ ['Cefazolin 33 mg/mL 自製眼藥水（抗生素，冷藏）','革蘭陽性菌；和 tobramycin 或 fluoroquinolone 併用治溶解性潰瘍','嚴重感染初期每 1–2 小時，改善後減量','對綠膿桿菌無效，不要單用'],
+ ['Neomycin／Polymyxin B／Gramicidin 眼藥水（抗生素）','狗單純淺層潰瘍的預防','一天 3–6 次','貓避免：含 polymyxin B 的眼藥有過敏性休克報告；neomycin 會刺激或過敏'],
+ ['Oxytetracycline／Polymyxin B 眼藥膏（抗生素）','披衣菌','一天 3–4 次','貓：同樣有過敏性休克報告，要用請在院內點第一次並觀察'],
+ ['Fusidic acid 1% 眼用凝膠（抗生素）','革蘭陽性菌結膜炎','依仿單，一天 1–2 次','容易產生抗藥性，不單獨治感染性潰瘍']]],
+['抗溶解',[
+ ['自體血清眼藥水（冷藏）','溶解性（melting）潰瘍','Merck：急性期每 4–6 小時；重症每 1–2 小時（院內眼科課）','容易長菌：無菌分裝，冷藏 3 天內用完'],
+ ['EDTA 眼藥水（抗溶解，冷藏）','溶解性潰瘍輔助','急性期每 4–6 小時','會刺激；不能取代抗生素'],
+ ['Acetylcysteine 5–10% 眼藥水（抗溶解，冷藏）','溶解性潰瘍輔助；乾眼化開黏液','急性期每 4–6 小時','會刺激']]],
+['類固醇',[
+ ['Prednisolone acetate 1% 眼藥水（類固醇，先搖勻）','前葡萄膜炎','一天 3–4 次，改善後慢慢減','角膜潰瘍禁用，先做螢光染色；貓可能讓皰疹病毒復發；小型犬長期用可能造成庫欣'],
+ ['Dexamethasone 0.1% 眼藥水（類固醇）','前葡萄膜炎、免疫性角結膜炎','一天 3–4 次，改善後慢慢減','同 prednisolone acetate'],
+ ['Fluorometholone 0.1% 眼藥水（類固醇，先搖勻）','眼表發炎','一天 2–4 次','潰瘍一樣禁用；眼內發炎效果較弱']]],
+['非類固醇消炎藥',[
+ ['Diclofenac 0.1% 眼藥水（消炎）','白內障引起的輕度葡萄膜炎、術後；糖尿病犬可考慮','一天 2–3 次','角膜潰瘍不要用：會延後癒合，可能引起溶解'],
+ ['Ketorolac 0.5% 眼藥水（消炎）','同 diclofenac','一天 2–3 次','同 diclofenac'],
+ ['Bromfenac 0.09% 眼藥水（消炎）','同 diclofenac','一天 1–2 次','同 diclofenac']]],
+['散瞳',[
+ ['Atropine 1% 眼藥水（散瞳止痛）','睫狀肌痙攣疼痛、葡萄膜炎避免粘連','一天 1–3 次，瞳孔散開就減量；效果可留 1–7 天或更久','青光眼、乾眼避免（升眼壓、減少淚液）；貓常流口水，可改眼藥膏；小型動物注意全身吸收'],
+ ['Tropicamide 1% 眼藥水（檢查散瞳）','看眼底；15–20 分鐘作用，3–5 小時退','檢查時用','青光眼或眼壓偏高先不要散瞳；止痛效果很小']]],
+['降眼壓',[
+ ['Latanoprost 0.005% 眼藥水（降眼壓）','狗原發性青光眼','一天 2 次，點更多不會更有效','水晶體前脫位禁用；有葡萄膜炎避免；貓效果很差'],
+ ['Travoprost 0.004% 眼藥水（降眼壓）','同 latanoprost','一天 2 次','同 latanoprost'],
+ ['Dorzolamide 2% 眼藥水（降眼壓）','犬貓青光眼；分不清原發或續發時較安全','一天 3 次','會刺痛；貓可能低血鉀，要追蹤血鉀'],
+ ['Brinzolamide 1% 眼藥水（降眼壓，先搖勻）','同 dorzolamide，較不刺痛','一天 3 次','貓可能低血鉀，要追蹤血鉀'],
+ ['Dorzolamide 2%／Timolol 0.5% 眼藥水（降眼壓）','合併兩種，點的次數較少','一天 2–3 次','同時看 dorzolamide 和 timolol 的注意'],
+ ['Timolol 0.5% 眼藥水（降眼壓）','犬貓青光眼；狗單用效果較弱','一天 2–3 次','心臟病、心跳慢、氣喘避免；小型貓犬小心'],
+ ['Pilocarpine 1–2% 眼藥水（縮瞳）','青光眼（現在少用）','一天 2–3 次','葡萄膜炎、水晶體前脫位或半脫位不要用']]],
+['乾眼、潤滑',[
+ ['玻尿酸眼藥水（人工淚液）','乾眼、暴露性角膜炎、潰瘍保護','一天 4 次或更多','一天點很多次時選無防腐劑'],
+ ['眼用潤滑凝膠（人工淚液，最後點）','乾眼、睡前保護','一天 2–4 次','放最後點，會擋住後面的藥'],
+ ['Cyclosporine 0.2% 眼藥膏（刺激淚液，最後點）','免疫性乾眼，長期用','一天 2–3 次','幾週才看得出效果，不要自己停；有感染先控制'],
+ ['Cyclosporine 1–2% 眼藥水（刺激淚液）','免疫性乾眼、血管翳','一天 2–3 次','會刺激；其他同 0.2%'],
+ ['Tacrolimus 0.02–0.03% 眼用製劑（刺激淚液）','cyclosporine 效果不好的乾眼','一天 2–3 次','皮膚用軟膏不能點眼睛']]],
+['抗病毒',[
+ ['Cidofovir 0.5% 眼藥水（抗病毒，冷藏）','貓皰疹角結膜炎','一天 2 次','自製藥；長期用可能鼻淚管狹窄（人的報告）'],
+ ['Idoxuridine 0.1% 眼藥水（抗病毒）','貓皰疹角結膜炎','初期每 2–4 小時','點太密會傷角膜'],
+ ['Trifluridine 1% 眼藥水（抗病毒）','貓皰疹角結膜炎','第一天每 1 小時，之後每 4 小時（ABCD）','會刺痛'],
+ ['Ganciclovir 0.15% 眼用凝膠（抗病毒）','貓皰疹角結膜炎','沒查到固定頻率，由醫師決定','acyclovir 對貓皰疹效果不好，不要當替代']]],
+['抗黴菌',[
+ ['Natamycin 5% 眼藥水（抗黴菌，先搖勻）','黴菌性角膜炎','前 3–4 天每 2–4 小時，之後每 4–6 小時，至少 21–28 天','先細胞學或培養；不要合併類固醇'],
+ ['Voriconazole 1% 眼藥水（抗黴菌，冷藏）','黴菌性角膜炎','沒查到固定頻率，由醫師決定','自製藥；貓不要全身性使用']]]];
+const EYE_TIPS=[
+['淺層潰瘍','廣效抗生素一天 3–6 次、人工淚液、頭套；痛或縮瞳可短期 atropine','類固醇、NSAID 眼藥；把麻藥帶回家點'],
+['感染性或溶解性潰瘍','先採樣；抗生素初期每 1–2 小時（常用 cefazolin＋tobramycin 或 fluoroquinolone）、血清、全身止痛；範圍超過一半或很深要轉診','類固醇（點的和全身性）、NSAID 眼藥；快穿孔或已穿孔不要用眼藥膏、不要壓眼球'],
+['葡萄膜炎，螢光陰性','類固醇一天 3–4 次、atropine（眼壓不高時）；找全身原因','latanoprost 類、pilocarpine'],
+['狗原發性青光眼','latanoprost 一天 2 次，加 dorzolamide 或 brinzolamide；另一眼也要預防','atropine、tropicamide'],
+['青光眼＋葡萄膜炎，或分不清原因','dorzolamide／brinzolamide、timolol；角膜沒潰瘍加類固醇','latanoprost 類、pilocarpine、atropine'],
+['貓青光眼','dorzolamide／brinzolamide、timolol；多半續發於葡萄膜炎，要一起治','只靠 latanoprost（效果很差）'],
+['水晶體前脫位','dorzolamide／brinzolamide，盡快轉診手術','latanoprost 類、pilocarpine（會卡住瞳孔、眼壓更高）'],
+['乾眼','cyclosporine 或 tacrolimus 一天 2–3 次、人工淚液；有感染加抗生素','atropine；磺胺類口服藥（會造成乾眼）'],
+['貓皰疹角結膜炎','cidofovir 一天 2 次，或 famciclovir 口服 90 mg/kg 一天 2 次（腎病要拉長間隔）','類固醇；lysine 不建議'],
+['貓嗜酸性角膜炎','細胞學確認、染色陰性才用類固醇或 cyclosporine；留意皰疹復發','有潰瘍時直接點類固醇'],
+['糖尿病白內障','NSAID 眼藥控制水晶體引起的發炎，轉診評估手術','長期類固醇；要用就多看血糖']];
+const EYE_RE={st:/(?<!非)類固醇|predniso|dexameth|fluorometh|loteprednol|betameth|hydrocort|tobradex|maxitrol|pred ?forte/i,ns:/非類固醇|diclofenac|ketorolac|bromfenac|flurbiprofen|nepafenac|（消炎）/i,atr:/atropine|阿托品/i,tro:/tropicamide|散瞳/i,pg:/latanoprost|travoprost|bimatoprost|tafluprost|xalatan|travatan/i,cai:/dorzolamide|brinzolamide|azopt|trusopt|cosopt/i,bb:/timolol|betaxolol|levobunolol|carteolol|cosopt/i,mio:/pilocarpine|demecarium/i,poly:/polymyxin|terramycin|maxitrol/i,neo:/neomycin|maxitrol/i,last:/膏|凝膠|最後點/,oint:/膏/,an:/proparacaine|proxymetacaine|tetracaine|alcaine|麻藥|麻醉/i,csa:/tacrolimus|他克莫司/i,cef:/cefazolin/i,abx:/抗生素|tobramycin|gentamicin|floxacin|chloramphenicol|cefazolin|polymyxin/i};
+const eyeRxIs=(x,k)=>EYE_RE[k].test(x.drug||'');
+const eyeRxTarget=()=>EYE_RXTO||({OD:'od',OS:'os',右眼:'od',左眼:'os'}[S.eye.eye]||'ou');let EYE_RXTO='';
+function eyeRxState(e){const st=S.eye,v=k=>{const a=st[e][k];return Array.isArray(a)?a:a?[a]:[]},dx=[st.dx[e],st.plan].join(' '),hx=[st.hist,st.sysOther,dx].join(' '),cat=st.p.sp===CAT,iop=parseFloat(st.iop[e]),stt=parseFloat(st.stt[e]),pos=v('fluo#0').includes('陽性')||v('fluo#1').length>0,melt=v('cornea#0').includes('浸潤／融解')||/melting|融解|溶解/i.test(st.dx[e]);
+  return {cat,pos,neg:v('fluo#0').includes('陰性')&&!pos,melt,deep:v('fluo#1').some(x=>/深層|後彈力/.test(x))||v('seidel#0').includes('陽性')||/穿孔/.test(st.dx[e]),ulcer:pos||melt||/潰瘍|ulcer/i.test(st.dx[e]),hi:iop>(cat?27:25)||/青光眼|glaucoma/i.test(st.dx[e]),iop,
+   uv:/葡萄膜|uveitis/i.test(st.dx[e])||['ac#0','ac#1'].some(k=>v(k).some(x=>x!=='0'))||v('ac#2').some(x=>/積膿|纖維素/.test(x)),lux:v('lens#0').filter(x=>/脫位/.test(x)),dry:stt<(cat?9:10)||/乾眼|KCS/i.test(st.dx[e]),stt,
+   heart:/心臟|心衰|心跳慢|心雜音|房室|HCM|MMVD|氣喘|asthma/i.test(hx),fhv:/皰疹|疱疹|FHV|herpes/i.test(hx),dm:(st.sys||[]).includes('糖尿病')||/糖尿病/.test(hx),kg:parseFloat(st.p.wt)}}
+function eyeRxAlerts(){const out=[];for(const e of ['od','os']){const its=eyeRxItems(e);if(!its.length)continue;const q=eyeRxState(e),E=e==='od'?'右眼':'左眼',has=k=>its.filter(x=>eyeRxIs(x,k)),nm=a=>a.map(x=>String(x.drug).replace(/（.*$/,'').replace(/ 眼藥.*$/,'').trim()||x.drug).join('、'),add=(lv,k,t)=>{const a=has(k);if(a.length)out.push([lv,`${E}　${nm(a)}：${t}`])};
+  if(q.ulcer){add(2,'st','有角膜潰瘍，類固醇禁用');add(2,'ns','有角膜潰瘍，NSAID 眼藥不要用，會延後癒合、可能引起溶解')}
+  else if(!q.neg){add(2,'st','還沒記錄螢光染色陰性，先染色再用');add(1,'ns','還沒記錄螢光染色陰性，先染色再用')}
+  if(q.deep)add(1,'oint','深層潰瘍或可能穿孔，避免眼藥膏，改眼藥水');
+  if(q.melt&&!has('abx').length)out.push([1,`${E}　有融解徵象，還沒選抗生素`]);
+  if(q.melt&&has('cef').length&&has('abx').length===1)out.push([1,`${E}　Cefazolin 對綠膿桿菌無效，溶解性潰瘍要合併 tobramycin 或 fluoroquinolone`]);
+  if(q.hi){add(2,'atr','眼壓偏高或青光眼，避免散瞳');if(!has('atr').length)add(2,'tro','眼壓偏高或青光眼，避免散瞳')}
+  if(q.dry)add(1,'atr','淚液不足，atropine 會讓淚液更少');
+  if(q.lux.includes('前脫位')){add(2,'pg','水晶體前脫位禁用，會卡住瞳孔、眼壓更高');add(2,'mio','水晶體前脫位不要用')}
+  else if(q.lux.length){add(1,'pg','水晶體脫位，縮瞳可能卡住水晶體，先和眼科討論');add(2,'mio','水晶體半脫位或脫位不要用')}
+  if(q.uv){add(1,'pg','有葡萄膜炎徵象，避免；可改 dorzolamide 或 brinzolamide');add(1,'mio','有葡萄膜炎徵象，會加重發炎')}
+  if(q.cat){add(2,'poly','貓避免含 polymyxin B 的眼藥，有過敏性休克報告（61 例，超過一半在 10 分鐘內發作）');if(!has('poly').length)add(1,'neo','貓對 neomycin 較容易刺激或過敏');add(1,'pg','貓的效果很差');add(1,'cai','貓可能低血鉀，追蹤血鉀');add(1,'atr','貓常流口水，可改眼藥膏');add(q.fhv?2:1,'st',q.fhv?'有皰疹病史，類固醇可能讓病毒復發':'貓可能讓皰疹病毒復發，注意新的潰瘍')}
+  add(q.heart?2:1,'bb',q.heart?'病史有心臟病或氣喘，避免':q.cat||q.kg<5?'體型小，注意心跳變慢；有心臟病或氣喘避免':'有心臟病、心跳慢或氣喘避免');
+  if(q.dm)add(1,'st','有糖尿病，類固醇會被全身吸收，留意血糖');if(!q.cat&&q.kg<10)add(1,'st','小型犬長期用可能造成庫欣');
+  add(2,'an','麻藥只能檢查時用，不能帶回家，會傷角膜');add(1,'csa','確認是眼用製劑，皮膚用軟膏不能點眼睛');
+  for(const [k,n] of [['pg','latanoprost 類'],['cai','dorzolamide／brinzolamide'],['bb','timolol 類'],['st','類固醇']])if(has(k).length>1)out.push([1,`${E}　重複用了兩種${n}：${nm(has(k))}`]);
+  const i=its.findIndex(x=>eyeRxIs(x,'last'));if(i>=0&&its.slice(i+1).some(x=>!eyeRxIs(x,'last')))out.push([1,`${E}　${nm([its[i]])} 是眼藥膏或凝膠，要排到最後點`]);
+  if(!String(eyeRx()[e].freq||'').trim()){const m=its.filter(x=>!String(x.f||'').trim());if(m.length)out.push([1,`${E}　還沒填頻率：${nm(m)}`])}}
+  return out.sort((a,b)=>b[0]-a[0])}
+const eyeLibOf=d=>{for(const [,L] of EYE_LIB)for(const x of L)if(x[0]===d)return x};
+function eyeRxTip(){const A=eyeRxAlerts(),P=[...new Set(['od','os'].flatMap(e=>eyeRxItems(e).map(x=>String(x.drug).trim())))].map(eyeLibOf).filter(Boolean);
+  return (A.length?`<div class="erxal"><b>用藥提醒（只有醫師看得到）</b>${A.map(([l,t])=>`<div class="${l>1?'hi':''}">${l>1?'⛔ ':'⚠ '}${esc(t)}</div>`).join('')}</div>`:'')+(P.length?`<div class="dmtip"><b>這次選的藥</b><ul>${P.map(x=>`<li><b>${esc(x[0].replace(/（.*$/,''))}</b>：${esc(x[1])}。頻率：${esc(x[2])}。注意：${esc(x[3])}</li>`).join('')}</ul></div>`:'')}
+const eyeRxPaint=()=>{const d=document.getElementById('eyerx-tip');if(d)d.innerHTML=eyeRxTip()};
+function eyeRxLib(){const to=eyeRxTarget();return `<details class="erxlib"${EYE_LIBOPEN?' open':''}><summary>常用眼藥（點一下加入）</summary><div class="grp">${[['od','加到右眼'],['os','加到左眼'],['ou','兩眼都加']].map(([k,l])=>`<button type="button" class="chip${to===k?' on':''}" data-eyerxto="${k}">${l}</button>`).join('')}</div>
+  ${EYE_LIB.map(([g,L],i)=>`<p class="sub">${g}</p><div class="grp">${L.map((x,j)=>`<button type="button" class="chip" data-eyelib="${i}|${j}" title="${esc(x[2]+'。注意：'+x[3])}">${esc(x[0].replace(/（.*$/,''))}</button>`).join('')}</div>`).join('')}</details>
+  <div id="eyerx-tip">${eyeRxTip()}</div>
+  <details class="dmtip erxsheet"><summary>💡 給藥小抄：什麼病用什麼、避免什麼（只有醫師看得到）</summary><div style="overflow-x:auto"><table><tr><th>狀況<th>可以用<th>避免</tr>${EYE_TIPS.map(x=>`<tr><td><b>${esc(x[0])}</b><td>${esc(x[1])}<td class="no">${esc(x[2])}</tr>`).join('')}</table></div>
+  <ul><li>局部的類固醇和 NSAID 眼藥可以一起用；不能一起的是口服類固醇和口服 NSAID（院內眼科課）。</li><li>fluoroquinolone 點多密有不同說法：Merck 提醒比每 6 小時更密可能傷上皮；重症感染初期仍常每 1–2 小時，改善就要減量。</li><li>頻率是參考範圍，濃度以手上的瓶身為準。</li></ul>
+  <p class="hint">參考：<a href="https://www.merckvetmanual.com/pharmacology/systemic-pharmacotherapeutics-of-the-eye" target="_blank" rel="noopener">Merck 眼科用藥</a>、<a href="https://www.merckvetmanual.com/eye-diseases-and-disorders/ophthalmology/the-cornea-in-animals" target="_blank" rel="noopener">Merck 角膜</a>、<a href="https://www.abcdcatsvets.org/guideline-for-feline-herpesvirus-infection/" target="_blank" rel="noopener">ABCD 貓皰疹指引</a>、<a href="https://www.cliniciansbrief.com/article/glaucoma-medication-therapies-review" target="_blank" rel="noopener">Clinician’s Brief 青光眼用藥</a>、<a href="https://www.vin.com/doc/?id=8506399" target="_blank" rel="noopener">VIN 眼藥禁忌表</a>、<a href="https://catvets.com/publication/anaphylactic-events-observed-within-4-h-of-ocular-application-of-an-antibiotic-containing-ophthalmic-preparation-61-cats-1993-2010/" target="_blank" rel="noopener">貓眼藥過敏 61 例（JFMS 2011）</a>、院內眼科實作課講義。</p></details>`}
+let EYE_LIBOPEN=false;
+document.addEventListener('toggle',e=>{if(e.target.classList?.contains('erxlib'))EYE_LIBOPEN=e.target.open},true);
+document.addEventListener('input',e=>{if(e.target.dataset?.k==='eye')setTimeout(eyeRxPaint)});
+document.addEventListener('click',e=>{if(!e.target.closest?.('#ed-eye'))return;const t=e.target.closest('[data-eyerxto]');if(t){EYE_RXTO=t.dataset.eyerxto;document.querySelectorAll('[data-eyerxto]').forEach(b=>b.classList.toggle('on',b===t));return}
+  const b=e.target.closest('[data-eyelib]');if(b){const [i,j]=b.dataset.eyelib.split('|'),d=EYE_LIB[i][1][j][0],r=eyeRx(),to=eyeRxTarget();let n=0;for(const k of to==='ou'?['od','os']:[to]){if(r[k].items.some(x=>String(x.drug).trim()===d))continue;const a=r[k].items.filter(x=>String(x.drug||'').trim()),at=EYE_RE.last.test(d)?a.length:a.findIndex(x=>eyeRxIs(x,'last'));a.splice(at<0?a.length:at,0,{drug:d,gap:'',f:''});r[k].items=a;n++}renderEye();changed('eye');toast(n?'已加入，請填頻率':'已經有這種藥');return}
+  setTimeout(eyeRxPaint)});
 function eyeRxCard(){const r=eyeRx();
   const eyeBox=e=>{const R=r[e],its=R.items;return `<div class="nfrow"><p class="sub" style="margin-top:0">${e==='od'?'右眼 OD':'左眼 OS'}${e==='os'?' <button type="button" class="btn" data-eyerxcopy="1" style="margin-left:6px">同右眼</button>':''}</p>
     <div class="fld"><label for="t-eye-rx.${e}.freq">頻率（眼藥皆…）</label><input id="t-eye-rx.${e}.freq" data-k="eye" data-f="rx.${e}.freq" value="${esc(R.freq||'')}" list="dl-eyefreq" placeholder="例：皆 2 小時一次"></div>
-    ${its.map((x,i)=>`<div class="nfhead" style="margin-top:6px"><b class="nfno">${i+1}</b>${i?`<div class="fld" style="max-width:110px;min-width:90px"><label for="t-eye-rx.${e}.items.${i}.gap">間隔（分鐘）</label><input id="t-eye-rx.${e}.items.${i}.gap" data-k="eye" data-f="rx.${e}.items.${i}.gap" value="${esc(x.gap||'')}" placeholder="5" inputmode="numeric"></div>`:''}<div class="fld" style="flex:3"><label for="t-eye-rx.${e}.items.${i}.drug">眼藥</label><input id="t-eye-rx.${e}.items.${i}.drug" data-k="eye" data-f="rx.${e}.items.${i}.drug" value="${esc(x.drug||'')}" list="dl-eyedrug" placeholder="例：抗生素"></div><button type="button" class="btn danger" data-eyerxdel="${e}|${i}" aria-label="刪除第 ${i+1} 種" style="align-self:flex-end">✕</button></div>`).join('')}
+    ${its.map((x,i)=>`<div class="nfhead" style="margin-top:6px"><b class="nfno">${i+1}</b>${i?`<div class="fld" style="max-width:110px;min-width:90px"><label for="t-eye-rx.${e}.items.${i}.gap">間隔（分鐘）</label><input id="t-eye-rx.${e}.items.${i}.gap" data-k="eye" data-f="rx.${e}.items.${i}.gap" value="${esc(x.gap||'')}" placeholder="5" inputmode="numeric"></div>`:''}<div class="fld" style="flex:3"><label for="t-eye-rx.${e}.items.${i}.drug">眼藥</label><input id="t-eye-rx.${e}.items.${i}.drug" data-k="eye" data-f="rx.${e}.items.${i}.drug" value="${esc(x.drug||'')}" list="dl-eyedrug" placeholder="例：抗生素"></div><div class="fld" style="flex:2;min-width:130px"><label for="t-eye-rx.${e}.items.${i}.f">這瓶的頻率</label><input id="t-eye-rx.${e}.items.${i}.f" data-k="eye" data-f="rx.${e}.items.${i}.f" value="${esc(x.f||'')}" list="dl-eyefreq1" placeholder="和上面不同才填"></div><button type="button" class="btn danger" data-eyerxdel="${e}|${i}" aria-label="刪除第 ${i+1} 種" style="align-self:flex-end">✕</button></div>`).join('')}
     <div class="airow"><button type="button" class="btn" data-eyerxadd="${e}">＋ 加一種眼藥</button><span class="hint">順序就是點藥順序；第 2 種起預設間隔 5 分鐘</span></div></div>`};
   return `<div class="card"><h2>眼藥醫囑 <small>給飼主看的點藥順序與頻率，會列在報告「治療計畫」下方</small></h2>
-    <datalist id="dl-eyedrug">${EYE_RX_DRUGS.map(d=>`<option value="${esc(d)}">`).join('')}</datalist><datalist id="dl-eyefreq">${EYE_RX_FREQ.map(d=>`<option value="${esc(d)}">`).join('')}</datalist>
+    <datalist id="dl-eyedrug">${[...EYE_LIB.flatMap(g=>g[1].map(x=>x[0])),...EYE_RX_DRUGS].map(d=>`<option value="${esc(d)}">`).join('')}</datalist><datalist id="dl-eyefreq1">${EYE_RX_FREQ.map(d=>`<option value="${esc(d.replace(/^皆 /,'每 ').replace(/^每 (\d) 小時一次/,'每 $1 小時一次'))}">`).join('')}</datalist><datalist id="dl-eyefreq">${EYE_RX_FREQ.map(d=>`<option value="${esc(d)}">`).join('')}</datalist>
+    ${eyeRxLib()}
     ${eyeBox('od')}${eyeBox('os')}
     <p class="sub">注意事項</p><div class="grp">${EYE_RX_NOTES.map(n=>`<button type="button" class="chip${r.notes.includes(n)?' on':''}" data-eyerxn="${esc(n)}">${esc(n)}</button>`).join('')}</div>
     ${ta('eye','rx.other','其他注意事項，每行一點',1)}</div>`}
@@ -2768,7 +2874,7 @@ const EYE_ONLY=!!window.US_EYE_ONLY;
 // 住院交接 (handover.html, source: ../guishan-handover/index.html): own page on the web, overlay inside a sandboxed viewer.
 (function(){for(const [id,url] of [['btn-handover','handover.html']]){const b=document.getElementById(id);if(!b)continue;if(EYE_ONLY){b.remove();continue}
 let sand=false;try{void window.top.location.href}catch(e){sand=true}
-b.addEventListener('click',()=>{if(!sand){location.href=url.replace('.html','.html?v=20270103a');return}
+b.addEventListener('click',()=>{if(!sand){location.href=url.replace('.html','.html?v=20270103b');return}
 const o=document.createElement('div');o.className='hand';o.innerHTML='<button class="btn" type="button">← 回報告產生器</button><iframe title="龜山院住院交接" allow="clipboard-write"></iframe>';o.lastChild.src=url;o.firstChild.onclick=()=>o.remove();document.body.append(o)})}})();
 (function(){const g=document.getElementById('guide');if(!g)return;if(window.US_EYE_ONLY){g.remove();return}
 const b=document.getElementById('btn-guide'),m=document.getElementById('gmenu'),ov=document.getElementById('gvid'),v=document.getElementById('gvideo');
@@ -4999,7 +5105,7 @@ function nutText(){nutMigrate();const st=S.nut,p=st.p,x=nutCalc(),o=['營養評�
   o.push('','【參考文獻】');nutRefKeys().forEach(k=>o.push(NUT_REFS[k]));return o.join('\n')}
 
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#ed-eye'))return;const r=eyeRx();
-  const a=e.target.closest('[data-eyerxadd]');if(a){r[a.dataset.eyerxadd].items.push({drug:'',gap:''});renderEye();changed('eye');const ins=document.querySelectorAll(`[data-f^="rx.${a.dataset.eyerxadd}.items."][data-f$=".drug"]`);ins.length&&ins[ins.length-1].focus();return}
+  const a=e.target.closest('[data-eyerxadd]');if(a){r[a.dataset.eyerxadd].items.push({drug:'',gap:'',f:''});renderEye();changed('eye');const ins=document.querySelectorAll(`[data-f^="rx.${a.dataset.eyerxadd}.items."][data-f$=".drug"]`);ins.length&&ins[ins.length-1].focus();return}
   const d=e.target.closest('[data-eyerxdel]');if(d){const [k,i]=d.dataset.eyerxdel.split('|');r[k].items.splice(+i,1);renderEye();changed('eye');return}
   if(e.target.closest('[data-eyerxcopy]')){r.os={freq:r.od.freq,items:r.od.items.map(x=>({...x}))};renderEye();changed('eye');return}
   const n=e.target.closest('[data-eyerxn]');if(n){const v=n.dataset.eyerxn,i=r.notes.indexOf(v);i>=0?r.notes.splice(i,1):r.notes.push(v);n.classList.toggle('on');changed('eye');return}});
